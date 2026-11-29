@@ -1,0 +1,166 @@
+---
+/** Floating "Chat with Lina" assistant. Talks to POST /api/chat (worker/chat.ts). */
+const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I would like to talk to CA Sanjay.');
+---
+
+<div id="lina" class="lina" data-open="false">
+  <button id="lina-toggle" class="lina-fab" type="button" aria-expanded="false" aria-controls="lina-panel">
+    <span class="lina-fab-icon" aria-hidden="true">💬</span>
+    <span class="lina-fab-text">Chat with Lina</span>
+  </button>
+
+  <section id="lina-panel" class="lina-panel" role="dialog" aria-label="Chat with Lina" hidden>
+    <header class="lina-head">
+      <div>
+        <p class="lina-name">Lina</p>
+        <p class="lina-sub">CA Sanjay's virtual assistant · AI</p>
+      </div>
+      <button id="lina-close" class="lina-x" type="button" aria-label="Close chat">✕</button>
+    </header>
+
+    <div id="lina-log" class="lina-log" aria-live="polite"></div>
+
+    <div class="lina-quick" id="lina-quick">
+      <button type="button" data-q="What documents do I need for ITR?">ITR documents</button>
+      <button type="button" data-q="I want to book a consultation">Book consultation</button>
+      <button type="button" data-q="What services do you offer?">Services</button>
+    </div>
+
+    <form id="lina-form" class="lina-form" autocomplete="off">
+      <input id="lina-input" name="q" maxlength="800" placeholder="Type your question…" aria-label="Your message" />
+      <button type="submit" class="lina-send" aria-label="Send">➤</button>
+    </form>
+
+    <footer class="lina-foot">
+      <a href={WHATSAPP} target="_blank" rel="noopener">Continue on WhatsApp</a>
+      <span>General information only, not professional advice. Don't share PAN, Aadhaar or bank details here.</span>
+    </footer>
+  </section>
+</div>
+
+<style>
+  .lina { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; font-family: inherit; }
+  .lina-fab {
+    display: flex; align-items: center; gap: .5rem; border: 0; cursor: pointer;
+    background: var(--color-navy); color: var(--color-paper); padding: .8rem 1.1rem;
+    border-radius: 999px; box-shadow: 0 8px 24px rgb(8 23 41 / .25); font-weight: 600; font-size: .95rem;
+  }
+  .lina-fab:hover { background: var(--color-navy-deep); }
+  .lina[data-open='true'] .lina-fab { display: none; }
+  .lina-panel {
+    width: min(380px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 2rem));
+    display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 16px 48px rgb(8 23 41 / .3); border: 1px solid rgb(15 37 69 / .1);
+  }
+  .lina-panel[hidden] { display: none; }
+  .lina-head { display: flex; justify-content: space-between; align-items: center; padding: .85rem 1rem; background: var(--color-navy); color: var(--color-paper); }
+  .lina-name { font-weight: 700; margin: 0; line-height: 1.2; }
+  .lina-sub { margin: 0; font-size: .75rem; opacity: .8; }
+  .lina-x { background: none; border: 0; color: inherit; font-size: 1.1rem; cursor: pointer; padding: .25rem .4rem; }
+  .lina-log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; background: var(--color-paper); }
+  .lina-msg { max-width: 85%; padding: .6rem .8rem; border-radius: 12px; font-size: .92rem; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+  .lina-msg a { color: inherit; text-decoration: underline; }
+  .lina-bot { align-self: flex-start; background: #fff; border: 1px solid rgb(15 37 69 / .12); color: #1d2733; }
+  .lina-user { align-self: flex-end; background: var(--color-navy); color: var(--color-paper); }
+  .lina-typing { opacity: .6; font-style: italic; }
+  .lina-quick { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem 1rem 0; background: var(--color-paper); }
+  .lina-quick button { border: 1px solid var(--color-gold-soft); background: #fff; color: var(--color-gold-ink); border-radius: 999px; padding: .3rem .7rem; font-size: .8rem; cursor: pointer; }
+  .lina-form { display: flex; gap: .5rem; padding: .75rem 1rem; background: var(--color-paper); border-top: 1px solid rgb(15 37 69 / .08); }
+  .lina-form input { flex: 1; border: 1px solid rgb(15 37 69 / .2); border-radius: 999px; padding: .55rem .9rem; font-size: .95rem; background: #fff; }
+  .lina-send { border: 0; background: var(--color-gold); color: #fff; border-radius: 999px; width: 2.5rem; cursor: pointer; font-size: 1rem; }
+  .lina-send:disabled { opacity: .5; cursor: wait; }
+  .lina-foot { display: flex; flex-direction: column; gap: .25rem; padding: .5rem 1rem .75rem; font-size: .7rem; color: #5b6573; background: var(--color-paper); }
+  .lina-foot a { color: #128c3a; font-weight: 600; font-size: .8rem; }
+  @media (max-width: 480px) { .lina { right: .75rem; bottom: .75rem; } .lina-fab-text { display: none; } }
+</style>
+
+<script>
+  type Msg = { role: 'user' | 'assistant'; content: string };
+  const KEY = 'lina-chat-v1';
+  const root = document.getElementById('lina')!;
+  const panel = document.getElementById('lina-panel')!;
+  const toggle = document.getElementById('lina-toggle')!;
+  const closeBtn = document.getElementById('lina-close')!;
+  const log = document.getElementById('lina-log')!;
+  const form = document.getElementById('lina-form') as HTMLFormElement;
+  const input = document.getElementById('lina-input') as HTMLInputElement;
+  const send = form.querySelector('button') as HTMLButtonElement;
+  const quick = document.getElementById('lina-quick')!;
+
+  const GREETING = "Hi! I'm Lina, CA Sanjay's assistant. I can help with ITR, GST, documents and booking a consultation. How can I help you today?";
+
+  let history: Msg[] = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { history = []; }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch {} };
+
+  /** Renders text with clickable links, without using innerHTML. */
+  function bubble(text: string, cls: string) {
+    const el = document.createElement('div');
+    el.className = 'lina-msg ' + cls;
+    const parts = text.split(/(https?:\/\/[^\s)]+)/g);
+    for (const part of parts) {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement('a');
+        a.href = part; a.textContent = part.replace(/^https?:\/\//, '');
+        a.target = '_blank'; a.rel = 'noopener';
+        el.appendChild(a);
+      } else if (part) el.appendChild(document.createTextNode(part));
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function render() {
+    log.textContent = '';
+    bubble(GREETING, 'lina-bot');
+    for (const m of history) bubble(m.content, m.role === 'user' ? 'lina-user' : 'lina-bot');
+    quick.style.display = history.length ? 'none' : '';
+  }
+
+  function setOpen(open: boolean) {
+    root.dataset.open = String(open);
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) { render(); input.focus(); }
+  }
+
+  async function ask(text: string) {
+    text = text.trim();
+    if (!text || send.disabled) return;
+    history.push({ role: 'user', content: text });
+    save();
+    bubble(text, 'lina-user');
+    quick.style.display = 'none';
+    input.value = '';
+    send.disabled = true;
+    const typing = bubble('Lina is typing…', 'lina-bot lina-typing');
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const reply = (data && (data.reply || data.error)) || 'Sorry, something went wrong. Please message us on WhatsApp.';
+      typing.remove();
+      if (data && data.reply) { history.push({ role: 'assistant', content: reply }); save(); }
+      bubble(reply, 'lina-bot');
+    } catch {
+      typing.remove();
+      bubble('I could not connect. Please check your internet or message us on WhatsApp.', 'lina-bot');
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  toggle.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  quick.addEventListener('click', (e) => {
+    const q = (e.target as HTMLElement).closest('button')?.dataset.q;
+    if (q) ask(q);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.dataset.open === 'true') setOpen(false); });
+</script>

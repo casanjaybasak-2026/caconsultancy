@@ -38,5 +38,5 @@ export const CONTACT_FALLBACK: SiteConfig = {
   contact_phone: '+91 90880 50201',
   contact_whatsapp: '',
   contact_email: 'info@ca-sk-basak-consultancy.in',
-  office_address: 'Basak & Co, E405, Sucasawood, Jagatdal, Jagaddal, Kolkata, South 24 Parganas, West Bengal 700015',
+  office_address: 'Basak & Co, E-405, Sucasa Wood, Jagatdal, West Bengal 700151, India',
 };

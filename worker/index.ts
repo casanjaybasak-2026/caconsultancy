@@ -3,6 +3,7 @@ import { json } from './http';
 import { isLegacyRoute } from './routes';
 import { handleOrder, handleVerify, handleWebhook, handleEnquiry } from './booking';
 import { handleManage } from './manage';
+import { handleChat } from './chat';
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
@@ -16,6 +17,7 @@ export default {
           case '/api/booking/verify': return await handleVerify(req, env);
           case '/api/booking/webhook': return await handleWebhook(req, env);
           case '/api/enquiry': return await handleEnquiry(req, env);
+          case '/api/chat': return await handleChat(req, env);
         }
       } catch (err) {
         console.error('api error', url.pathname, err);

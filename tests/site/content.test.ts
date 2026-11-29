@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { fetchTable, mergeSiteConfig } from '../../src/lib/content';
 import { renderText } from '../../src/lib/text';
+import { CONTACT_FALLBACK } from '../../src/config/site';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -19,7 +20,7 @@ describe('content layer', () => {
   });
   it('empty site_config values keep the fallback', () => {
     const c = mergeSiteConfig([{ key: 'office_address', value: '' }, { key: 'contact_phone', value: ' 98300 ' }]);
-    expect(c.office_address).toBe('Kolkata, West Bengal, India');
+    expect(c.office_address).toBe(CONTACT_FALLBACK.office_address);
     expect(c.contact_phone).toBe('98300');
   });
   it('renderText escapes HTML and builds lists/headings', () => {

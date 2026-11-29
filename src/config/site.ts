@@ -5,7 +5,7 @@
 export const SITE = {
   url: 'https://ca-sk-basak-consultancy.in',
   name: 'CA S K Basak',
-  legalName: 'CA S K Basak – Chartered Accountant & Financial Consultant',
+  legalName: 'Basak & Co',
   tagline: 'Chartered Accountant & Financial Consultant',
   person: 'S K Basak',
   city: 'Kolkata',
@@ -35,8 +35,8 @@ export interface SiteConfig {
 
 /** TODO before go-live: add phone, WhatsApp (digits with country code, e.g. 919830000000), email, address. */
 export const CONTACT_FALLBACK: SiteConfig = {
-  contact_phone: '',
+  contact_phone: '+91 90880 50201',
   contact_whatsapp: '',
-  contact_email: '',
-  office_address: 'Kolkata, West Bengal, India',
+  contact_email: 'info@ca-sk-basak-consultancy.in',
+  office_address: 'Basak & Co, E405, Sucasawood, Jagatdal, Jagaddal, Kolkata, South 24 Parganas, West Bengal 700015',
 };

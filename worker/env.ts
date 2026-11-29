@@ -15,4 +15,5 @@ export interface Env {
   SITE_URL: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
+  ANTHROPIC_API_KEY?: string;
 }

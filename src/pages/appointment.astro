@@ -17,7 +17,7 @@ const faqs = [
 <Base title="Book a CA Consultation Online (₹1,000) | CA S K Basak, Kolkata" description="Book a one-to-one consultation with Chartered Accountant CA S K Basak for ₹1,000 incl. GST. Pay securely via Razorpay; slot confirmed within one working day." path="/appointment"
   jsonLd={[serviceJsonLd({ name: 'One-to-one consultation with a Chartered Accountant', description: 'Paid consultation on income tax, GST, audit, accounting, loans or business finance, by video, phone or in person.', url: abs('/appointment'), offers: [{ '@type': 'Offer', price: String(SITE.feeRupees), priceCurrency: 'INR', url: abs('/appointment'), availability: 'https://schema.org/InStock' }] }), faqJsonLd(faqs), breadcrumbJsonLd([['Home', '/'], ['Book a consultation', '/appointment']])]}>
   <Fragment slot="head"><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script></Fragment>
-  <PageHero eyebrow="Book a consultation" title="Book a one-to-one consultation" lead="Tell us what you need, pay the ₹1,000 fee securely, and we'll confirm your slot within one working day." crumbs={[['Home', '/'], ['Book a consultation', '/appointment']]} />
+  <PageHero eyebrow="Book a consultation" title="Book a one-to-one consultation" lead="Tell us what you need, pay the ₹1,000 fee securely, and we'll confirm your slot within one working day." crumbs={[['Home', '/'], ['Book a consultation', '/appointment']]} anim="book-calendar" />
   <section class="section">
     <div class="container-x grid gap-10 lg:grid-cols-[1.6fr_1fr]">
       <BookingForm />

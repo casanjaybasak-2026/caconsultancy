@@ -1,0 +1,13 @@
+---
+// Decorative brand animation (Lottie JSON in /public/lottie). Loaded lazily by src/scripts/motion.ts
+// only when it scrolls into view; shows a still frame for visitors who prefer reduced motion.
+interface Props { name: string; size?: number; class?: string; loop?: boolean }
+const { name, size = 120, class: cls = '', loop = true } = Astro.props;
+---
+<div
+  class:list={['lottie-anim shrink-0', cls]}
+  data-lottie={`/lottie/${name}.json`}
+  data-loop={loop ? '1' : '0'}
+  style={`width:${size}px;height:${size}px`}
+  aria-hidden="true"
+><slot /></div>

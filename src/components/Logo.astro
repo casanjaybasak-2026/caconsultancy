@@ -1,11 +1,62 @@
 ---
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
+// The dark (header) badge is upgraded to an animated Lottie (/lottie/logo-badge.json):
+// intro once per session, then an idle shine. The CSS badge underneath stays as the
+// fallback for no-JS, slow loads and prefers-reduced-motion.
+const animated = !light;
 ---
 <a href="/" class:list={['flex items-center gap-3 no-underline group', light ? 'text-paper' : 'text-navy-deep']} aria-label="CA S K Basak — home">
-  <span class:list={['grid size-10 place-items-center rounded-full font-display text-[15px] font-semibold ring-1', light ? 'bg-paper text-navy-deep ring-gold-soft' : 'bg-navy text-paper ring-gold/60']} aria-hidden="true">CA</span>
+  <span class="logo-badge relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
+    <span class:list={['logo-static grid size-10 place-items-center rounded-full font-display text-[15px] font-semibold ring-1', light ? 'bg-paper text-navy-deep ring-gold-soft' : 'bg-navy text-paper ring-gold/60']}>CA</span>
+    {animated && <span class="logo-anim pointer-events-none absolute -inset-0.5" data-logo-anim></span>}
+  </span>
   <span class="leading-tight">
     <span class="block font-display text-lg font-semibold tracking-tight">S K Basak</span>
     <span class:list={['block text-[11px] font-medium uppercase tracking-[0.16em]', light ? 'text-gold-soft' : 'text-gold-ink']}>Chartered Accountant</span>
   </span>
 </a>
+
+<style>
+  .logo-anim { opacity: 0; }
+  .logo-badge[data-ready] .logo-anim { opacity: 1; }
+  .logo-badge[data-ready] .logo-static { visibility: hidden; }
+  .logo-badge { border-radius: 9999px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-badge { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease; }
+    a:hover .logo-badge, a:focus-visible .logo-badge {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 2px rgb(201 168 106 / 0.55), 0 4px 14px rgb(15 37 69 / 0.18);
+    }
+  }
+</style>
+
+<script>
+  // Intro = frames 0-96, idle loop = 96-456 (markers "intro"/"idle" in the JSON).
+  const el = document.querySelector<HTMLElement>('[data-logo-anim]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce) {
+    const start = () =>
+      import('lottie-web/build/player/lottie_light').then((m) => {
+        const lottie = (m.default ?? m) as { loadAnimation(o: object): any };
+        const anim = lottie.loadAnimation({
+          container: el,
+          renderer: 'svg',
+          loop: false,
+          autoplay: false,
+          path: '/lottie/logo-badge.json',
+          rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+        });
+        const idle = () => { anim.loop = true; anim.playSegments([96, 456], true); };
+        anim.addEventListener('DOMLoaded', () => {
+          el.parentElement?.setAttribute('data-ready', '');
+          let seen = false;
+          try { seen = sessionStorage.getItem('skb-logo-intro') === '1'; sessionStorage.setItem('skb-logo-intro', '1'); } catch {}
+          if (seen) idle();
+          else { anim.addEventListener('complete', idle); anim.playSegments([0, 96], true); }
+        });
+      }).catch(() => {}); // keep the static badge
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
+  }
+</script>

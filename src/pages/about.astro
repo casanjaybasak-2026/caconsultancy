@@ -10,7 +10,7 @@ const expertise = ['Chartered Accountant', 'Financial analysis', 'Business consu
 const memberships = (p?.memberships ?? []).filter(isReal);
 ---
 <Base title="About CA S K Basak | Chartered Accountant in Kolkata" description="Professional profile of CA S K Basak, Chartered Accountant (ICAI) and financial consultant in Kolkata: qualifications, areas of expertise and approach." path="/about" jsonLd={[personJsonLd(p?.profile_image), breadcrumbJsonLd([['Home', '/'], ['About', '/about']])]}>
-  <PageHero eyebrow="About" title="CA S K Basak" lead={p?.title ?? 'Chartered Accountant & Financial Consultant'} crumbs={[['Home', '/'], ['About', '/about']]} />
+  <PageHero eyebrow="About" title="CA S K Basak" lead={p?.title ?? 'Chartered Accountant & Financial Consultant'} crumbs={[['Home', '/'], ['About', '/about']]} anim="about-shield" />
   <section class="section">
     <div class="container-x grid gap-12 lg:grid-cols-[1fr_2fr]">
       <div>

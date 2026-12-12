@@ -34,7 +34,17 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 }
 
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3%, 4%, 0) scale(1.08); }
+}
+
 @layer components {
+  /* Scroll reveal (classes added by src/scripts/motion.ts; never hides content without JS) */
+  .reveal { transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--reveal-delay, 0ms); }
+  .motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(22px); }
+  .drift { animation: drift 18s ease-in-out infinite alternate; will-change: transform; }
+  .lift { @apply transition duration-300 hover:-translate-y-1; }
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink; }
   .btn { @apply inline-flex min-h-11 whitespace-nowrap items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-semibold no-underline transition-colors duration-200; }

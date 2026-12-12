@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Lottie from '../components/Lottie.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FaqList from '../components/FaqList.astro';
 import ArticleCard from '../components/ArticleCard.astro';
@@ -33,7 +34,7 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
 >
   <!-- Hero -->
   <section class="relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_10%,rgba(169,129,47,0.14),transparent_60%),radial-gradient(50%_50%_at_0%_100%,rgba(29,78,122,0.08),transparent_60%)]" aria-hidden="true"></div>
+    <div class="drift pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_10%,rgba(169,129,47,0.14),transparent_60%),radial-gradient(50%_50%_at_0%_100%,rgba(29,78,122,0.08),transparent_60%)]" aria-hidden="true"></div>
     <div class="container-x relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.25fr_1fr]">
       <div>
         <p class="eyebrow mb-5">Chartered Accountant · ICAI · Kolkata</p>
@@ -48,8 +49,9 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
         </ul>
       </div>
       <aside class="card relative p-7 shadow-xl shadow-navy/5 sm:p-8" aria-labelledby="book-card">
-        <p class="eyebrow">One-to-one consultation</p>
-        <h2 id="book-card" class="mt-3 text-2xl">Speak directly with the CA</h2>
+        <Lottie name="hero-growth" size={92} class="absolute right-4 top-4 sm:right-5 sm:top-5" />
+        <p class="eyebrow pr-24">One-to-one consultation</p>
+        <h2 id="book-card" class="mt-3 pr-24 text-2xl">Speak directly with the CA</h2>
         <p class="mt-4 flex items-baseline gap-2"><span class="font-display text-5xl font-semibold text-navy-deep">₹1,000</span><span class="text-sm">incl. GST</span></p>
         <ul class="mt-6 space-y-3 text-[15px]">
           <li class="flex gap-3"><Icon name="lock" size={18} class="mt-0.5 text-gold-ink" />Secure payment via Razorpay (UPI, cards, net banking)</li>
@@ -78,7 +80,7 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
   <section class="section">
     <div class="container-x">
       <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div><p class="eyebrow mb-3">What we do</p><h2 class="text-3xl sm:text-4xl">Key services</h2></div>
+        <div class="flex items-center gap-5"><Lottie name="services-grid" size={84} class="hidden sm:block" /><div><p class="eyebrow mb-3">What we do</p><h2 class="text-3xl sm:text-4xl">Key services</h2></div></div>
         <a href="/services" class="inline-flex items-center gap-1.5 font-semibold">View all services <Icon name="arrow" size={16} /></a>
       </div>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -90,11 +92,14 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
   <!-- How booking works -->
   <section class="section bg-paper-dim">
     <div class="container-x">
-      <p class="eyebrow mb-3">How it works</p>
-      <h2 class="max-w-xl text-3xl sm:text-4xl">From booking to advice in four steps</h2>
+      <div class="flex items-center justify-between gap-6">
+        <div><p class="eyebrow mb-3">How it works</p>
+        <h2 class="max-w-xl text-3xl sm:text-4xl">From booking to advice in four steps</h2></div>
+        <Lottie name="steps-path" size={120} class="hidden sm:block" />
+      </div>
       <ol class="mt-12 grid gap-5 md:grid-cols-4">
         {steps.map(([icon, t, d], i) => (
-          <li class="card relative p-6">
+          <li class="card lift relative p-6">
             <span class="grid size-11 place-items-center rounded-full bg-navy text-paper"><Icon name={icon} size={20} /></span>
             <p class="mt-5 text-sm font-semibold text-gold-ink">Step {i + 1}</p>
             <h3 class="mt-1 text-xl">{t}</h3>
@@ -108,7 +113,7 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
   <!-- Pillars -->
   <section class="section">
     <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-      <div><p class="eyebrow mb-3">Why choose CA S K Basak</p><h2 class="text-3xl sm:text-4xl">Four pillars of the practice</h2></div>
+      <div><p class="eyebrow mb-3">Why choose CA S K Basak</p><h2 class="text-3xl sm:text-4xl">Four pillars of the practice</h2><Lottie name="about-shield" size={150} class="mt-8 hidden lg:block" /></div>
       <div class="grid gap-8 sm:grid-cols-2">
         {pillars.map(([icon, t, d]) => (
           <div class="flex gap-4">

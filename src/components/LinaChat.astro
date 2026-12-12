@@ -5,13 +5,14 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
 
 <div id="lina" class="lina" data-open="false">
   <button id="lina-toggle" class="lina-fab" type="button" aria-expanded="false" aria-controls="lina-panel">
-    <span class="lina-fab-icon" aria-hidden="true">💬</span>
+    <span class="lina-avatar lina-fab-avatar" data-lina-avatar aria-hidden="true"><span class="lina-avatar-fallback">💬</span></span>
     <span class="lina-fab-text">Chat with Lina</span>
   </button>
 
   <section id="lina-panel" class="lina-panel" role="dialog" aria-label="Chat with Lina" hidden>
     <header class="lina-head">
-      <div>
+      <span class="lina-avatar lina-head-avatar" data-lina-avatar aria-hidden="true"><span class="lina-avatar-fallback">L</span><span class="lina-online"></span></span>
+      <div class="lina-head-text">
         <p class="lina-name">Lina</p>
         <p class="lina-sub">CA Sanjay's virtual assistant · AI</p>
       </div>
@@ -46,6 +47,18 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
     border-radius: 999px; box-shadow: 0 8px 24px rgb(8 23 41 / .25); font-weight: 600; font-size: .95rem;
   }
   .lina-fab:hover { background: var(--color-navy-deep); }
+  .lina-fab { padding: .35rem 1.1rem .35rem .35rem; }
+  .lina-avatar { position: relative; display: grid; place-items: center; flex-shrink: 0; border-radius: 999px; background: #e8eef4; color: var(--color-navy); font-weight: 700; }
+  .lina-avatar :global(svg) { position: absolute; inset: 0; border-radius: 999px; }
+  .lina-avatar[data-ready] .lina-avatar-fallback { visibility: hidden; }
+  .lina-fab-avatar { width: 2.75rem; height: 2.75rem; }
+  .lina-head-avatar { width: 2.6rem; height: 2.6rem; }
+  .lina-online { position: absolute; right: 0; bottom: 1px; width: .7rem; height: .7rem; border-radius: 999px; background: #3f8a66; border: 2px solid var(--color-navy); z-index: 1; }
+  .lina-head-text { flex: 1; margin-left: .7rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lina-fab { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .lina-fab:hover { transform: translateY(-2px); }
+  }
   .lina[data-open='true'] .lina-fab { display: none; }
   .lina-panel {
     width: min(380px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 2rem));
@@ -71,7 +84,7 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
   .lina-send:disabled { opacity: .5; cursor: wait; }
   .lina-foot { display: flex; flex-direction: column; gap: .25rem; padding: .5rem 1rem .75rem; font-size: .7rem; color: #5b6573; background: var(--color-paper); }
   .lina-foot a { color: #128c3a; font-weight: 600; font-size: .8rem; }
-  @media (max-width: 480px) { .lina { right: .75rem; bottom: .75rem; } .lina-fab-text { display: none; } }
+  @media (max-width: 480px) { .lina { right: .75rem; bottom: .75rem; } .lina-fab-text { display: none; } .lina-fab { padding: .3rem; } .lina-fab-avatar { width: 3.25rem; height: 3.25rem; } }
 </style>
 
 <script>
@@ -154,6 +167,31 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
       input.focus();
     }
   }
+
+  // Animated Lina avatar (Lottie): loaded after page load so it never slows first paint.
+  // The emoji/letter underneath stays as the fallback; reduced motion shows a still frame.
+  function loadAvatars() {
+    const els = [...document.querySelectorAll<HTMLElement>('[data-lina-avatar]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    import('lottie-web/build/player/lottie_light').then((m) => {
+      const lottie = (m.default ?? m) as { loadAnimation(o: object): any };
+      for (const el of els) {
+        const anim = lottie.loadAnimation({
+          container: el, renderer: 'svg', loop: true, autoplay: !reduce,
+          path: '/lottie/lina-avatar.json',
+          rendererSettings: { preserveAspectRatio: 'xMidYMid slice' },
+        });
+        anim.addEventListener('DOMLoaded', () => {
+          el.setAttribute('data-ready', '');
+          if (reduce) anim.goToAndStop(0, true);
+          const online = el.querySelector('.lina-online');
+          if (online) el.appendChild(online);
+        });
+      }
+    }).catch(() => {});
+  }
+  if (document.readyState === 'complete') loadAvatars();
+  else addEventListener('load', loadAvatars, { once: true });
 
   toggle.addEventListener('click', () => setOpen(true));
   closeBtn.addEventListener('click', () => setOpen(false));

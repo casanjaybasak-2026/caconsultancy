@@ -13,8 +13,12 @@ export async function getStaticPaths() {
 }
 const { m, plans } = Astro.props as { m: Monitor; plans: Plan[] };
 const url = abs(`/${m.slug}`);
-const signup = `/${m.slug}/signup`;
-const login = `/${m.slug}/login`;
+// Signup and login live in the tools app on one shared page for every monitor;
+// the product parameter tells it which service the visitor picked.
+const SIGNUP_BASE = '/business-financial-health-monitor/signup';
+const signupFor = (plan?: string) => `${SIGNUP_BASE}?product=${m.product}${plan ? `&plan=${plan}` : ''}`;
+const signup = signupFor(plans[0]?.code);
+const login = '/business-financial-health-monitor/login';
 const faqs = [
   { question: `How much does the ${m.nav} service cost?`, answer: `Plans start at ₹${Math.min(...plans.map((p) => p.price_inr)).toLocaleString('en-IN')} per month. ${plans.map((p) => `${p.name}: ₹${p.price_inr.toLocaleString('en-IN')}/month`).join('; ')}. All plans are billed monthly and can be cancelled before the next billing date.` },
   { question: 'Is a CA involved?', answer: 'The automated plans generate dashboards and reports from the data you supply. The CA Review tier adds a review of exceptions and professional observations by CA S K Basak, limited to the agreed scope.' },
@@ -22,7 +26,7 @@ const faqs = [
 ];
 ---
 <Base title={m.title} description={m.description} path={`/${m.slug}`}
-  jsonLd={[serviceJsonLd({ name: m.nav, description: m.description, url, offers: planOffers(plans, abs(signup)) }), faqJsonLd(faqs), breadcrumbJsonLd([['Home', '/'], [m.nav, `/${m.slug}`]])]}>
+  jsonLd={[serviceJsonLd({ name: m.nav, description: m.description, url, offers: planOffers(plans, url) }), faqJsonLd(faqs), breadcrumbJsonLd([['Home', '/'], [m.nav, `/${m.slug}`]])]}>
   <PageHero eyebrow="Recurring monthly service" title={m.h1} lead={m.lead} crumbs={[['Home', '/'], [m.nav, `/${m.slug}`]]}>
     {m.intro && <p class="mt-4 max-w-2xl">{m.intro}</p>}
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -59,7 +63,7 @@ const faqs = [
       <h2 class="text-3xl sm:text-4xl">Choose your plan</h2>
       <p class="mt-3 max-w-2xl">All plans are billed monthly. {BILLING_NOTE}</p>
       <div class="mt-12 grid gap-6 lg:grid-cols-3">
-        {plans.map((p, i) => <PlanCard plan={p} href={`${signup}?plan=${p.code}`} featured={i === 1} />)}
+        {plans.map((p, i) => <PlanCard plan={p} href={signupFor(p.code)} featured={i === 1} />)}
       </div>
     </div>
   </section>

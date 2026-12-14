@@ -1,4 +1,4 @@
-import { SITE, SAME_AS, PERSON_SAME_AS, type SiteConfig } from '../config/site';
+import { SITE, SAME_AS, PERSON_SAME_AS, CONTACT_FALLBACK, type SiteConfig } from '../config/site';
 import type { Article, Faq, Plan, Service } from './content';
 
 const ctx = 'https://schema.org';
@@ -6,6 +6,29 @@ export const abs = (path: string) => SITE.url + (path === '/' ? '/' : path);
 const ORG_ID = `${SITE.url}/#organization`;
 const PERSON_ID = `${SITE.url}/#person`;
 const SITE_ID = `${SITE.url}/#website`;
+
+/**
+ * Splits the office address shown in the footer ("Basak & Co, E-405, Sucasa Wood, Jagatdal, West Bengal 700151, India")
+ * into schema.org PostalAddress fields, so Google gets street, town and PIN code separately.
+ * Falls back to region/country only when the address doesn't follow that pattern.
+ */
+export function postalAddress(raw: string | undefined) {
+  const base = { '@type': 'PostalAddress', addressRegion: SITE.region, addressCountry: SITE.country };
+  const parts = (raw ?? '').split(',').map((p) => p.trim()).filter(Boolean);
+  if (parts.length && /^india$/i.test(parts[parts.length - 1])) parts.pop();
+  const regionPin = parts.pop()?.match(/^(.*?)\s+(\d{6})$/);
+  const locality = parts.pop();
+  if (!regionPin || !locality) return { ...base, addressLocality: SITE.city };
+  if (parts[0] === SITE.legalName) parts.shift();
+  return {
+    '@type': 'PostalAddress',
+    ...(parts.length && { streetAddress: parts.join(', ') }),
+    addressLocality: locality,
+    addressRegion: regionPin[1],
+    postalCode: regionPin[2],
+    addressCountry: SITE.country,
+  };
+}
 
 export function orgJsonLd(cfg: SiteConfig, services: Service[] = []) {
   const sameAs = SAME_AS;
@@ -16,7 +39,7 @@ export function orgJsonLd(cfg: SiteConfig, services: Service[] = []) {
     name: SITE.name,
     alternateName: SITE.legalName,
     description:
-      'Chartered Accountant in Kolkata offering income tax, GST, audit, accounting, loan/CMA and business advisory services for individuals, professionals and MSMEs across India.',
+      'Chartered Accountant in Jagatdal, near Kolkata, offering income tax, GST, audit, accounting, loan/CMA and business advisory services for individuals, professionals and MSMEs across India.',
     url: SITE.url + '/',
     logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
     image: `${SITE.url}/icon-512.png`,
@@ -29,14 +52,8 @@ export function orgJsonLd(cfg: SiteConfig, services: Service[] = []) {
     ...((cfg.contact_phone || cfg.contact_email) && {
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', areaServed: 'IN', availableLanguage: ['en', 'hi', 'bn'], ...(cfg.contact_phone && { telephone: cfg.contact_phone }), ...(cfg.contact_email && { email: cfg.contact_email }) },
     }),
-    address: {
-      '@type': 'PostalAddress',
-      ...(cfg.office_address && cfg.office_address !== 'Kolkata, West Bengal, India' && { streetAddress: cfg.office_address }),
-      addressLocality: SITE.city,
-      addressRegion: SITE.region,
-      addressCountry: SITE.country,
-    },
-    areaServed: [{ '@type': 'City', name: 'Kolkata' }, { '@type': 'State', name: 'West Bengal' }, { '@type': 'Country', name: 'India' }],
+    address: postalAddress(cfg.office_address),
+    areaServed: [{ '@type': 'City', name: 'Jagatdal' }, { '@type': 'AdministrativeArea', name: 'North 24 Parganas' }, { '@type': 'City', name: 'Kolkata' }, { '@type': 'State', name: 'West Bengal' }, { '@type': 'Country', name: 'India' }],
     knowsAbout: ['Income tax', 'GST', 'Audit and assurance', 'Accounting and bookkeeping', 'CMA data', 'DSCR', 'Working capital', 'Virtual CFO', 'Financial modelling'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -55,15 +72,15 @@ export function orgJsonLd(cfg: SiteConfig, services: Service[] = []) {
   };
 }
 
-export const personJsonLd = (image?: string | null) => ({
+export const personJsonLd = (image?: string | null, officeAddress?: string) => ({
   '@context': ctx,
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'CA S K Basak',
   jobTitle: 'Chartered Accountant & Financial Consultant',
-  description: 'Chartered Accountant (ICAI) in Kolkata advising individuals, professionals and MSMEs on income tax, GST, audit, accounting, bank loans and business finance.',
+  description: 'Chartered Accountant (ICAI) in Jagatdal, near Kolkata, advising individuals, professionals and MSMEs on income tax, GST, audit, accounting, bank loans and business finance.',
   ...(image && { image }),
-  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
+  address: postalAddress(officeAddress ?? CONTACT_FALLBACK.office_address),
   ...(PERSON_SAME_AS.length && { sameAs: PERSON_SAME_AS }),
   hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Professional qualification', name: 'Chartered Accountant', recognizedBy: { '@type': 'Organization', name: SITE.memberOf } },
   memberOf: { '@type': 'Organization', name: SITE.memberOf },
@@ -120,7 +137,7 @@ export const articleJsonLd = (a: Article, description: string) => ({
   author: { '@id': PERSON_ID, '@type': 'Person', name: 'CA S K Basak', url: abs('/about') },
   publisher: { '@id': ORG_ID },
   mainEntityOfPage: abs(`/resources/${a.slug}`),
-  image: `${SITE.url}/icon-512.png`,
+  image: `${SITE.url}/og-image.png`,
   inLanguage: 'en-IN',
   isAccessibleForFree: true,
   speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.article-summary', 'h1'] },

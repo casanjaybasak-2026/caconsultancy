@@ -24,7 +24,16 @@ export function renderText(src: string): string {
 }
 
 export const readingMinutes = (s: string) => Math.max(1, Math.round(s.split(/\s+/).length / 200));
-export const plainExcerpt = (s: string, n = 155) => {
-  const t = s.replace(/\s+/g, ' ').trim();
-  return t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)) + '…';
+/**
+ * Short plain-text summary for meta descriptions. Ends on a full sentence when one fits
+ * (so search results don't show a line cut off mid-thought), else cuts at a word with "…".
+ */
+export const plainExcerpt = (s: string, n = 160, minSentence = 70) => {
+  const t = s.replace(/[#*]+/g, '').replace(/\s+/g, ' ').trim();
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const ends = [...head.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index! + 1);
+  const lastEnd = ends.filter((i) => i >= minSentence).pop();
+  if (lastEnd) return t.slice(0, lastEnd);
+  return t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:\-–—\s]+$/, '') + '…';
 };

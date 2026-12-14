@@ -8,7 +8,7 @@ export const SITE = {
   legalName: 'Basak & Co',
   tagline: 'Chartered Accountant & Financial Consultant',
   person: 'S K Basak',
-  city: 'Kolkata',
+  city: 'Jagatdal',
   region: 'West Bengal',
   country: 'IN',
   memberOf: 'The Institute of Chartered Accountants of India (ICAI)',

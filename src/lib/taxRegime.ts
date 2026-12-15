@@ -302,3 +302,8 @@ export const EMPTY_INPUTS: TaxInputs = {
 };
 
 export const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+/** Shows paise when an amount has them, so a breakdown adds up before rounding. */
+export const inrExact = (n: number) => {
+  const p = Math.round(n * 100) / 100;
+  return '₹' + p.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(p) ? 0 : 2, maximumFractionDigits: 2 });
+};

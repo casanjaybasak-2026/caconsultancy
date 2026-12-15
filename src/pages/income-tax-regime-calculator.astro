@@ -185,7 +185,7 @@ const faqs = [
 </Base>
 
 <script>
-  import { compare, YEARS, inr, type TaxInputs, type RegimeResult } from '../lib/taxRegime';
+  import { compare, YEARS, inr, inrExact, type TaxInputs, type RegimeResult } from '../lib/taxRegime';
 
   const form = document.getElementById('calc') as HTMLFormElement;
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
@@ -210,7 +210,7 @@ const faqs = [
   const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
   function rows(o: RegimeResult, n: RegimeResult) {
     const line = (label: string, a: number, b: number, strong = false) =>
-      `<tr class="border-b border-line-soft${strong ? ' font-semibold text-navy-deep' : ''}"><td class="py-1.5 pr-3">${esc(label)}</td><td class="py-1.5 pr-3 text-right tabular-nums">${inr(a)}</td><td class="py-1.5 text-right tabular-nums">${inr(b)}</td></tr>`;
+      `<tr class="border-b border-line-soft${strong ? ' font-semibold text-navy-deep' : ''}"><td class="py-1.5 pr-3">${esc(label)}</td><td class="py-1.5 pr-3 text-right tabular-nums">${inrExact(a)}</td><td class="py-1.5 text-right tabular-nums">${inrExact(b)}</td></tr>`;
     const ded = (r: RegimeResult) => r.totalDeductions;
     return `<thead><tr class="text-left text-muted"><th class="pb-2 font-medium"></th><th class="pb-2 pr-3 text-right font-medium">Old</th><th class="pb-2 text-right font-medium">New</th></tr></thead><tbody>` +
       line('HRA exemption', o.hraExemption, n.hraExemption) +
@@ -224,7 +224,7 @@ const faqs = [
       line('Less: rebate', o.rebate, n.rebate) +
       line('Surcharge', o.surcharge, n.surcharge) +
       line('Health and Education Cess 4%', o.cess, n.cess) +
-      line('Total tax', o.totalTax, n.totalTax, true) + '</tbody>';
+      line('Total tax (rounded to ₹10)', o.totalTax, n.totalTax, true) + '</tbody>';
   }
 
   function render() {

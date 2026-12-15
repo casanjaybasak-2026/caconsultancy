@@ -23,6 +23,7 @@ Key facts:
 - [Book a consultation](${u('/appointment')}): ₹1,000 one-to-one consultation, booking FAQs
 - [About CA S K Basak](${u('/about')}): profile, focus areas, memberships
 - [For individuals](${u('/individuals')}): income tax returns, regime choice, notices, planning
+- [Old vs new tax regime calculator](${u('/income-tax-regime-calculator')}): free calculator comparing salaried tax under both regimes for tax year 2026-27 and FY 2025-26
 - [For business & MSME](${u('/business')}): accounting, GST, CMA/project reports, MIS, valuation
 - [Contact](${u('/contact')})
 

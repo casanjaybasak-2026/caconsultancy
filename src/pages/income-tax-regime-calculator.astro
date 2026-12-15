@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { YEARS, LIMITS } from '../lib/taxRegime';
+import { SITE } from '../config/site';
+import { abs, faqJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+const path = '/income-tax-regime-calculator';
+const title = 'Old vs New Tax Regime Calculator 2026-27 for Salaried | CA S K Basak';
+const description = 'Free calculator for salaried employees: compare income tax under the old and new regimes for tax year 2026-27 and FY 2025-26, with HRA, 80C, 80D, home loan and NPS.';
+const crumbs: [string, string][] = [['Home', '/'], ['Individuals', '/individuals'], ['Tax regime calculator', path]];
+const faqs = [
+  { question: 'Which tax regime is better for a salaried employee in 2026-27?', answer: 'It depends on your deductions. Under the new regime, a salary of up to ₹12,75,000 with no other income has no tax because of the ₹75,000 standard deduction and the ₹60,000 rebate. The old regime can still cost less when you have large HRA, 80C, 80D, NPS and home-loan interest claims. Enter your figures in the calculator to see both.' },
+  { question: 'What are the new regime slabs for tax year 2026-27?', answer: 'Nil up to ₹4 lakh, 5% from ₹4 to 8 lakh, 10% from ₹8 to 12 lakh, 15% from ₹12 to 16 lakh, 20% from ₹16 to 20 lakh, 25% from ₹20 to 24 lakh and 30% above ₹24 lakh (section 202 of the Income-tax Act, 2025). These are the same slabs as FY 2025-26.' },
+  { question: 'Is the standard deduction available in both regimes?', answer: 'Yes. It is ₹75,000 under the new regime and ₹50,000 under the old regime, or your salary if that is lower.' },
+  { question: 'Can I claim HRA and 80C in the new regime?', answer: 'No. HRA exemption, 80C, 80D, professional tax and interest on a self-occupied home loan are allowed only in the old regime. The employer’s NPS contribution, up to 14% of basic pay and DA, is allowed in both.' },
+  { question: 'Where does HRA get the 50% limit?', answer: 'From tax year 2026-27 (Rule 279 of the Income-tax Rules, 2026), 50% of basic pay and DA applies in Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad and Bengaluru. For FY 2025-26 it applied only in Mumbai, Kolkata, Delhi and Chennai. Elsewhere it is 40%.' },
+];
+---
+<Base title={title} description={description} path={path}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Old vs New Tax Regime Calculator', url: abs(path), applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, provider: { '@type': 'Organization', name: SITE.name } },
+    faqJsonLd(faqs),
+    breadcrumbJsonLd(crumbs),
+  ]}>
+  <PageHero eyebrow="Free tool" title="Old vs new tax regime calculator" lead="See which regime leaves you with more of your salary, in under a minute. Your figures stay on your device and are not saved or sent anywhere." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-[1.25fr_1fr]">
+      <form id="calc" class="space-y-8" novalidate onsubmit="return false">
+        <fieldset class="card space-y-5 p-6 sm:p-8">
+          <legend class="sr-only">About you</legend>
+          <h2 class="text-2xl">About you</h2>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="year">Year</label>
+              <select id="year" name="year">
+                {YEARS.map((y) => <option value={y.key}>{y.label}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="age">Your age during the year</label>
+              <select id="age" name="age">
+                <option value="below60">Below 60</option>
+                <option value="60to79">60 to 79</option>
+                <option value="80plus">80 or more</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="grossSalary">Gross salary for the year (₹)</label>
+              <input id="grossSalary" name="grossSalary" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1200000" />
+              <p class="mt-1 text-sm text-muted">All allowances included, as in Form 16 Part B.</p>
+            </div>
+            <div class="field">
+              <label for="otherIncome">Other income (₹)</label>
+              <input id="otherIncome" name="otherIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">Savings and FD interest and similar. Leave out capital gains.</p>
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="basicDa">Basic pay + DA for the year (₹)</label>
+              <input id="basicDa" name="basicDa" type="number" inputmode="numeric" min="0" step="1" placeholder="Needed for HRA and NPS" />
+            </div>
+            <div>
+              <div class="field">
+                <label for="employerNps">Employer’s NPS contribution (₹)</label>
+                <input id="employerNps" name="employerNps" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              </div>
+              <label class="mt-2 flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" id="govtEmployer" name="govtEmployer" class="size-4 shrink-0 accent-navy" /> My employer is the Central or a State Government</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card space-y-5 p-6 sm:p-8">
+          <legend class="sr-only">Old regime claims</legend>
+          <h2 class="text-2xl">Claims allowed only in the old regime</h2>
+          <p class="text-sm text-muted">Enter what you actually pay. The calculator applies the legal limits.</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="hraReceived">HRA received (₹)</label>
+              <input id="hraReceived" name="hraReceived" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+            </div>
+            <div class="field">
+              <label for="rentPaid">Rent paid for the year (₹)</label>
+              <input id="rentPaid" name="rentPaid" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+            </div>
+          </div>
+          <label class="flex items-start gap-2 text-sm text-ink-soft"><input type="checkbox" id="hraCity50" name="hraCity50" class="size-4 shrink-0 accent-navy mt-1" /> <span>I rent in <span data-cities></span> (50% limit; 40% elsewhere)</span></label>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="sec80C">80C investments (₹)</label>
+              <input id="sec80C" name="sec80C" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">PF, PPF, LIC, ELSS, home-loan principal, tuition fees. Limit ₹1,50,000.</p>
+            </div>
+            <div class="field">
+              <label for="npsOwn">Your own extra NPS, 80CCD(1B) (₹)</label>
+              <input id="npsOwn" name="npsOwn" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">Over and above 80C. Limit ₹50,000.</p>
+            </div>
+            <div>
+              <div class="field">
+                <label for="healthSelf">Health insurance for self and family (₹)</label>
+                <input id="healthSelf" name="healthSelf" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              </div>
+              <label class="mt-2 flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" id="healthSelfSenior" name="healthSelfSenior" class="size-4 shrink-0 accent-navy" /> Someone covered is 60 or older</label>
+            </div>
+            <div>
+              <div class="field">
+                <label for="healthParents">Health insurance for parents (₹)</label>
+                <input id="healthParents" name="healthParents" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              </div>
+              <label class="mt-2 flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" id="healthParentsSenior" name="healthParentsSenior" class="size-4 shrink-0 accent-navy" /> A parent is 60 or older</label>
+            </div>
+            <div class="field">
+              <label for="homeLoanInterest">Home-loan interest, house you live in (₹)</label>
+              <input id="homeLoanInterest" name="homeLoanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">Limit ₹2,00,000.</p>
+            </div>
+            <div class="field">
+              <label for="professionalTax">Professional tax (₹)</label>
+              <input id="professionalTax" name="professionalTax" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">Up to ₹2,500 a year.</p>
+            </div>
+            <div class="field sm:col-span-2">
+              <label for="otherDeductions">Other old-regime deductions you are sure of (₹)</label>
+              <input id="otherDeductions" name="otherDeductions" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              <p class="mt-1 text-sm text-muted">For example education-loan interest, eligible donations or savings-interest deduction, already within their limits.</p>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start" aria-live="polite">
+        <div class="card overflow-hidden">
+          <div class="bg-navy px-6 py-6 text-paper sm:px-8">
+            <p class="eyebrow !text-gold-soft">Your result</p>
+            <p class="mt-2 font-display text-2xl leading-snug text-paper sm:text-3xl" data-verdict>Enter your salary to compare.</p>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-line border-b border-line">
+            <div class="p-5 sm:p-6"><p class="text-sm text-muted">Old regime tax</p><p class="mt-1 text-2xl font-semibold text-navy-deep" data-old>₹0</p></div>
+            <div class="p-5 sm:p-6"><p class="text-sm text-muted">New regime tax</p><p class="mt-1 text-2xl font-semibold text-navy-deep" data-new>₹0</p></div>
+          </div>
+          <div class="space-y-3 p-6 sm:p-8">
+            <p class="hidden text-sm text-danger" data-warn></p>
+            <a href="#" target="_blank" rel="noopener" class="btn w-full bg-[#1f7a4d] text-white hover:bg-[#17603c]" data-share>Share result on WhatsApp</a>
+            <button type="button" class="btn-ghost w-full" data-copy>Copy link to this calculator</button>
+            <details class="pt-2">
+              <summary class="cursor-pointer text-sm font-semibold text-navy">See how it was worked out</summary>
+              <div class="mt-3 overflow-x-auto">
+                <table class="w-full text-sm" data-breakdown></table>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="card mt-6 p-6">
+          <h2 class="text-xl">Want a CA to check it?</h2>
+          <p class="mt-2 text-[15px]">CA S K Basak can go through your Form 16 and AIS, confirm what you can claim, and tell you which regime to choose for the year.</p>
+          <a href="/appointment" class="btn-primary mt-4">Book a consultation · ₹{SITE.feeRupees.toLocaleString('en-IN')}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper-dim">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 class="text-3xl">Questions about the two regimes</h2>
+      <div class="space-y-6">
+        {faqs.map((f) => <div><h3 class="font-sans text-lg font-semibold">{f.question}</h3><p class="mt-1.5">{f.answer}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <div class="max-w-4xl space-y-3 text-sm text-muted">
+      <p><strong class="text-ink-soft">Important:</strong> This calculator gives an estimate for a resident individual with salary and other income taxed at normal rates. It is general information, not tax advice. It does not cover capital gains, business income, special-rate income, arrears relief, perquisite valuation or the conditions attached to each deduction. Your actual tax depends on your full facts, so check with a Chartered Accountant before you file.</p>
+      <p>Rates used: Income-tax Act, 2025 (section 202 slabs, section 156 rebate, section 19 standard deduction) and the First Schedule to the Finance Act, 2026 for tax year 2026-27; Income-tax Act, 1961 (section 115BAC, section 87A) for FY 2025-26. Includes surcharge with marginal relief and 4% Health and Education Cess. Rates for tax year 2027-28 will be added after the Union Budget on 1 February 2027. Last checked 15 December 2026.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Choosing a regime is only the start" body="Book a one-to-one consultation for your return, a tax notice, or planning next year’s investments." />
+</Base>
+
+<script>
+  import { compare, YEARS, inr, inrExact, type TaxInputs, type RegimeResult } from '../lib/taxRegime';
+
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const PAGE_URL = 'https://ca-sk-basak-consultancy.in/income-tax-regime-calculator';
+  const num = (id: string) => Math.max(0, Number((form.elements.namedItem(id) as HTMLInputElement).value) || 0);
+  const chk = (id: string) => (form.elements.namedItem(id) as HTMLInputElement).checked;
+  const sel = (id: string) => (form.elements.namedItem(id) as HTMLSelectElement).value;
+
+  function read(): TaxInputs {
+    return {
+      year: sel('year') as TaxInputs['year'], age: sel('age') as TaxInputs['age'],
+      grossSalary: num('grossSalary'), otherIncome: num('otherIncome'), basicDa: num('basicDa'),
+      hraReceived: num('hraReceived'), rentPaid: num('rentPaid'), hraCity50: chk('hraCity50'),
+      professionalTax: num('professionalTax'), sec80C: num('sec80C'), npsOwn: num('npsOwn'),
+      healthSelf: num('healthSelf'), healthSelfSenior: chk('healthSelfSenior'),
+      healthParents: num('healthParents'), healthParentsSenior: chk('healthParentsSenior'),
+      homeLoanInterest: num('homeLoanInterest'), otherDeductions: num('otherDeductions'),
+      employerNps: num('employerNps'), govtEmployer: chk('govtEmployer'),
+    };
+  }
+
+  const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+  function rows(o: RegimeResult, n: RegimeResult) {
+    const line = (label: string, a: number, b: number, strong = false) =>
+      `<tr class="border-b border-line-soft${strong ? ' font-semibold text-navy-deep' : ''}"><td class="py-1.5 pr-3">${esc(label)}</td><td class="py-1.5 pr-3 text-right tabular-nums">${inrExact(a)}</td><td class="py-1.5 text-right tabular-nums">${inrExact(b)}</td></tr>`;
+    const ded = (r: RegimeResult) => r.totalDeductions;
+    return `<thead><tr class="text-left text-muted"><th class="pb-2 font-medium"></th><th class="pb-2 pr-3 text-right font-medium">Old</th><th class="pb-2 text-right font-medium">New</th></tr></thead><tbody>` +
+      line('HRA exemption', o.hraExemption, n.hraExemption) +
+      line('Standard deduction', o.standardDeduction, n.standardDeduction) +
+      line('Professional tax', o.professionalTax, n.professionalTax) +
+      line('Home-loan interest', o.homeLoanInterest, n.homeLoanInterest) +
+      line('Gross total income', o.grossTotalIncome, n.grossTotalIncome) +
+      line('Deductions (80C, 80D, NPS, others)', ded(o), ded(n)) +
+      line('Taxable income', o.taxableIncome, n.taxableIncome, true) +
+      line('Tax on slabs', o.slabTax, n.slabTax) +
+      line('Less: rebate', o.rebate, n.rebate) +
+      line('Surcharge', o.surcharge, n.surcharge) +
+      line('Health and Education Cess 4%', o.cess, n.cess) +
+      line('Total tax (rounded to ₹10)', o.totalTax, n.totalTax, true) + '</tbody>';
+  }
+
+  function render() {
+    const i = read();
+    const year = YEARS.find((y) => y.key === i.year)!;
+    $('[data-cities]').textContent = year.hra50Cities.join(', ');
+    const c = compare(i);
+    const shortYear = i.year === 'ty2026-27' ? 'tax year 2026-27' : 'FY 2025-26';
+    $('[data-old]').textContent = inr(c.old.totalTax);
+    $('[data-new]').textContent = inr(c.new.totalTax);
+    const verdict = $('[data-verdict]');
+    let msg: string;
+    if (!i.grossSalary && !i.otherIncome) {
+      verdict.textContent = 'Enter your salary to compare.';
+      msg = `Old or new tax regime, which saves you more? Check free in a minute: ${PAGE_URL}`;
+    } else if (c.better === 'same') {
+      verdict.textContent = c.old.totalTax === 0 ? 'No tax under either regime.' : 'Both regimes cost the same.';
+      msg = `I compared the old and new tax regimes for ${shortYear}. Check which one saves you more, free: ${PAGE_URL}`;
+    } else {
+      const name = c.better === 'new' ? 'New' : 'Old';
+      verdict.textContent = `${name} regime saves you ${inr(c.saving)}.`;
+      msg = `The ${name.toLowerCase()} tax regime saves me ${inr(c.saving)} for ${shortYear}. Check which one saves you more, free: ${PAGE_URL}`;
+    }
+    ($('[data-share]') as HTMLAnchorElement).href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    $('[data-breakdown]').innerHTML = rows(c.old, c.new);
+
+    const warn = $('[data-warn]');
+    const notes: string[] = [];
+    if ((i.employerNps > 0 || i.hraReceived > 0) && !i.basicDa) notes.push('Enter basic pay + DA, or the HRA and employer NPS claims count as nil.');
+    if (i.hraReceived > 0 && !i.rentPaid) notes.push('HRA exemption needs rent paid.');
+    warn.textContent = notes.join(' ');
+    warn.classList.toggle('hidden', notes.length === 0);
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  $('[data-share]').addEventListener('click', () => (window as any).gtag?.('event', 'share', { method: 'whatsapp', content_type: 'tax_regime_calculator' }));
+  $('[data-copy]').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(PAGE_URL); b.textContent = 'Link copied'; } catch { b.textContent = PAGE_URL; }
+  });
+  render();
+</script>

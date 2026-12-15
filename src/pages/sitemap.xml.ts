@@ -14,6 +14,7 @@ export const GET: APIRoute = async () => {
     ['/appointment', BUILD_DATE, '0.9'],
     ['/about', BUILD_DATE, '0.8'],
     ['/individuals', BUILD_DATE, '0.8'],
+    ['/income-tax-regime-calculator', BUILD_DATE, '0.8'],
     ['/business', BUILD_DATE, '0.8'],
     ['/contact', BUILD_DATE, '0.7'],
     ['/resources', latest, '0.8'],

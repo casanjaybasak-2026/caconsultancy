@@ -1,0 +1,32 @@
+---
+// Click-to-play YouTube video. Shows a local poster first; the YouTube player (no-cookie domain)
+// loads only after the visitor presses play, so the page stays fast and sets no YouTube cookies on load.
+import { type SiteVideo, embedUrl, watchUrl } from '../data/videos';
+interface Props { video: SiteVideo; class?: string }
+const { video, class: cls = '' } = Astro.props;
+---
+<div class:list={['yt-video relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-deep shadow-xl shadow-navy/10', cls]} data-embed={embedUrl(video)}>
+  <button type="button" class="yt-play group absolute inset-0 block size-full cursor-pointer" aria-label={`Play video: ${video.title}`}>
+    <img src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" decoding="async" class="size-full object-cover" />
+    <span class="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gold text-navy-deep shadow-lg transition group-hover:scale-105 sm:size-20" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="ml-1 size-7 sm:size-8" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  </button>
+  <noscript><a href={watchUrl(video)} class="absolute inset-0" aria-label={`Watch on YouTube: ${video.title}`}></a></noscript>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-video').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('.yt-play');
+    btn?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `${box.dataset.embed}?autoplay=1&rel=0`;
+      frame.title = btn.getAttribute('aria-label')?.replace(/^Play video: /, '') ?? 'Video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.className = 'absolute inset-0 size-full border-0';
+      btn.replaceWith(frame);
+    }, { once: true });
+  });
+</script>

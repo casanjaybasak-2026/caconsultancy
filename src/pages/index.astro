@@ -6,8 +6,10 @@ import ServiceCard from '../components/ServiceCard.astro';
 import FaqList from '../components/FaqList.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import YouTubeVideo from '../components/YouTubeVideo.astro';
 import { getServices, getFaqs, getArticles, getSiteConfig } from '../lib/content';
-import { orgJsonLd, websiteJsonLd, personJsonLd, faqJsonLd } from '../lib/seo';
+import { orgJsonLd, websiteJsonLd, personJsonLd, faqJsonLd, videoJsonLd } from '../lib/seo';
+import { TAX_REGIME_VIDEO, watchUrl } from '../data/videos';
 import { MONITORS } from '../data/monitors';
 import { SITE } from '../config/site';
 
@@ -30,7 +32,7 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
   title="Chartered Accountant in Kolkata | Tax, GST & Business Advisory | CA S K Basak"
   description="CA S K Basak, Chartered Accountant in Kolkata: income tax, GST, audit, accounting, loan/CMA and business advisory for individuals and MSMEs. Book a ₹1,000 consultation online."
   path="/"
-  jsonLd={[orgJsonLd(cfg, services), websiteJsonLd(), personJsonLd(undefined, cfg.office_address), faqJsonLd(faqs)]}
+  jsonLd={[orgJsonLd(cfg, services), websiteJsonLd(), personJsonLd(undefined, cfg.office_address), faqJsonLd(faqs), videoJsonLd(TAX_REGIME_VIDEO)]}
 >
   <!-- Hero -->
   <section class="relative overflow-hidden">
@@ -74,6 +76,22 @@ const audiences = ['Salaried individuals', 'Professionals', 'MSMEs', 'Startups',
         <p>Every engagement starts with a clear review of your actual financial position, so the advice you receive is grounded in your specific facts — not generic templates.</p>
         <a href="/about" class="inline-flex items-center gap-1.5 font-semibold">Read the full profile <Icon name="arrow" size={16} /></a>
       </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="section" aria-labelledby="video-heading">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <div>
+        <p class="eyebrow mb-3">Watch in 48 seconds</p>
+        <h2 id="video-heading" class="text-3xl sm:text-4xl">Old vs new tax regime: which saves you more?</h2>
+        <p class="mt-4 text-[17px]">In the video's example, a salary of ₹12,75,000 with no deductions pays ₹1,87,200 under the old regime and nil under the new regime (tax year 2026-27, below age 60). Your own figures may give a different answer.</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="/income-tax-regime-calculator" class="btn-primary">Try the free calculator <Icon name="arrow" size={18} /></a>
+          <a href={watchUrl(TAX_REGIME_VIDEO)} class="btn-ghost" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+      <YouTubeVideo video={TAX_REGIME_VIDEO} />
     </div>
   </section>
 

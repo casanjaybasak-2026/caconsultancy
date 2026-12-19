@@ -4,10 +4,18 @@ import { isLegacyRoute } from './routes';
 import { handleOrder, handleVerify, handleWebhook, handleEnquiry } from './booking';
 import { handleManage } from './manage';
 import { handleChat } from './chat';
+import { handleMcp } from './muse';
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+
+    if (url.pathname === '/mcp') {
+      try { return await handleMcp(req, env); } catch (err) {
+        console.error('mcp error', err);
+        return json({ jsonrpc: '2.0', id: null, error: { code: -32603, message: 'Internal error' } }, 500);
+      }
+    }
 
     if (url.pathname.startsWith('/api/')) {
       if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);

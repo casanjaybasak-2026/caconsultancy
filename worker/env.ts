@@ -16,4 +16,5 @@ export interface Env {
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   ANTHROPIC_API_KEY?: string;
+  MUSE_CONNECTOR_TOKEN?: string;
 }

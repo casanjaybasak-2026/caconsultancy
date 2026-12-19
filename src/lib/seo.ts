@@ -1,5 +1,6 @@
 import { SITE, SAME_AS, PERSON_SAME_AS, CONTACT_FALLBACK, type SiteConfig } from '../config/site';
 import type { Article, Faq, Plan, Service } from './content';
+import { type SiteVideo, embedUrl, watchUrl } from '../data/videos';
 
 const ctx = 'https://schema.org';
 export const abs = (path: string) => SITE.url + (path === '/' ? '/' : path);
@@ -152,4 +153,19 @@ export const breadcrumbJsonLd = (items: [string, string][]) => ({
   '@context': ctx,
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
+});
+
+/** schema.org VideoObject for a YouTube video shown on a page, so Google can list it as a video result. */
+export const videoJsonLd = (v: SiteVideo) => ({
+  '@context': ctx,
+  '@type': 'VideoObject',
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: [SITE.url + v.thumbnail],
+  uploadDate: v.uploadDate,
+  duration: v.duration,
+  embedUrl: embedUrl(v),
+  url: watchUrl(v),
+  inLanguage: 'en-IN',
+  publisher: { '@id': ORG_ID },
 });

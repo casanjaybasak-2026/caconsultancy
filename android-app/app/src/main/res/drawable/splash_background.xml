@@ -2,6 +2,6 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/navy" />
     <item android:width="220dp" android:height="220dp" android:gravity="center">
-        <bitmap android:src="@mipmap/ic_launcher" android:gravity="center" />
+        <bitmap android:src="@drawable/ic_launcher_foreground" android:gravity="center" />
     </item>
 </layer-list>

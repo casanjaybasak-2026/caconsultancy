@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">S K Basak Money Learning</string>
+    <string name="home">Home</string><string name="books">Books</string>
+    <string name="courses">Courses</string><string name="videos">Videos</string><string name="tools">Tools</string>
+</resources>

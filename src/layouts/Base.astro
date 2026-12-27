@@ -50,7 +50,10 @@ const ogImage = `${SITE.url}/og-image.png`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0f2545" />
+    <meta name="theme-color" content="#0a1a2f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Money Learning" />
     <meta name="google-site-verification" content={SITE.googleVerification} />
 
     {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph(jsonLd)).replace(/</g, '\\u003c')} />}
@@ -72,5 +75,6 @@ const ogImage = `${SITE.url}/og-image.png`;
     <Footer />
     <LinaChat />
     <script>import '../scripts/motion';</script>
+    <script is:inline>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
   </body>
 </html>

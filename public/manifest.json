@@ -1,38 +1,56 @@
 {
-  "name": "CA S K Basak Consultancy",
-  "short_name": "CA S K Basak",
-  "description": "Chartered Accountant in Kolkata — tax filing, GST compliance, audit, accounting, and business financial monitoring tools.",
-  "start_url": "/",
+  "name": "S K Basak Money Learning",
+  "short_name": "Money Learning",
+  "description": "Large-print money workbooks, courses and one-minute lessons by CA Sanjay Basak, FCA.",
+  "lang": "en-IN",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0f2545",
-  "theme_color": "#0f2545",
-  "lang": "en-IN",
+  "orientation": "portrait",
+  "background_color": "#0a1a2f",
+  "theme_color": "#0a1a2f",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192-maskable.png",
+      "src": "/icons/icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512-maskable.png",
+      "src": "/icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Books",
+      "url": "/books"
+    },
+    {
+      "name": "Courses",
+      "url": "/courses"
+    },
+    {
+      "name": "Videos",
+      "url": "/videos"
+    },
+    {
+      "name": "Tools",
+      "url": "/tools"
     }
   ]
 }

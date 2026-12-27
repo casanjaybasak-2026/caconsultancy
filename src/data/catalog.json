@@ -1,0 +1,132 @@
+{
+  "books": [
+    {
+      "id": "book-1",
+      "type": "book",
+      "title": "Our Final Affairs Money Organizer",
+      "subtitle": "A Large-Print Workbook for Couples to Record Accounts, Bills, Documents, and Final Wishes",
+      "status": "coming-soon",
+      "price": "Paperback $16.99 · Kindle $6.99",
+      "cover": "/images/book1-cover.jpg",
+      "amazonUrl": "",
+      "audience": "Couples 60+ USA/UK",
+      "points": [
+        "Couples conversation prompts",
+        "Accounts register + income calendar",
+        "Executor guide 72h/30d/year"
+      ],
+      "publishedDate": "",
+      "promoVideoUrl": "https://youtube.com/shorts/zrKNa4hC8K4"
+    },
+    {
+      "id": "book-2",
+      "type": "book",
+      "title": "Digital Accounts Organizer for Seniors",
+      "subtitle": "A Large-Print Password-Hint Workbook — Without Writing Full Passwords",
+      "status": "coming-soon",
+      "price": "Paperback $12.99 · Kindle $5.99",
+      "cover": "/images/book2-cover.jpg",
+      "amazonUrl": "",
+      "audience": "Seniors 60+ USA",
+      "points": [
+        "Hints only, never full passwords",
+        "Bank/pension/insurance map",
+        "2FA + legacy + scam shield"
+      ],
+      "publishedDate": "",
+      "promoVideoUrl": "https://youtube.com/shorts/TDHEdaXAV64"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-2",
+      "type": "course",
+      "title": "Daily Accounts & Money Habits",
+      "status": "waitlist",
+      "price": "Free 7-Day sampler · Paid ₹499 waitlist (no payment now)",
+      "youtubeUrl": "https://youtube.com/shorts/616oQXGpbb8",
+      "courseUrl": "/courses",
+      "audience": "Families + shop owners",
+      "points": [
+        "7 free lessons",
+        "Daily 5-minute routine",
+        "Worksheets + tracker"
+      ],
+      "promoVideoUrl": "https://youtube.com/shorts/616oQXGpbb8"
+    },
+    {
+      "id": "course-1",
+      "type": "course",
+      "title": "Salary Tax Basics",
+      "status": "waitlist",
+      "price": "Free starters · paid waitlist",
+      "youtubeUrl": "",
+      "courseUrl": "/courses",
+      "audience": "Salaried families India"
+    },
+    {
+      "id": "course-3",
+      "type": "course",
+      "title": "GST Basics for Shop Owners",
+      "status": "waitlist",
+      "price": "Concepts only · waitlist",
+      "youtubeUrl": "",
+      "courseUrl": "/courses",
+      "audience": "Small shop owners"
+    },
+    {
+      "id": "course-4",
+      "type": "course",
+      "title": "Retirement Money Organiser",
+      "status": "waitlist",
+      "price": "Workbook-led · waitlist",
+      "youtubeUrl": "",
+      "courseUrl": "/courses",
+      "audience": "Retirees 60+"
+    }
+  ],
+  "videos": [
+    {
+      "id": "promo-book-1",
+      "type": "video",
+      "title": "Our Final Affairs Money Organizer — Book Promo",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/zrKNa4hC8K4"
+    },
+    {
+      "id": "promo-book-2",
+      "type": "video",
+      "title": "Digital Accounts Organizer for Seniors — Book Promo",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/TDHEdaXAV64"
+    },
+    {
+      "id": "promo-course-1",
+      "type": "video",
+      "title": "Daily Accounts & Money Habits — Free 7-Day Sampler",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/616oQXGpbb8"
+    },
+    {
+      "id": "short-1",
+      "type": "video",
+      "title": "Salary Day",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/B3SWATzAFPA"
+    },
+    {
+      "id": "short-2",
+      "type": "video",
+      "title": "Minimum Due",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/sZUTY1lcRIo"
+    },
+    {
+      "id": "short-3",
+      "type": "video",
+      "title": "GST",
+      "status": "live",
+      "youtubeUrl": "https://youtube.com/shorts/7biEOoxY2zA"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="books" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/books" android:shortcutLongLabel="@string/books">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="in.caskbasak.moneylearning"
+            android:targetClass="in.caskbasak.moneylearning.MainActivity" android:data="moneylearning://open/books" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut android:shortcutId="courses" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/courses" android:shortcutLongLabel="@string/courses">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="in.caskbasak.moneylearning"
+            android:targetClass="in.caskbasak.moneylearning.MainActivity" android:data="moneylearning://open/courses" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut android:shortcutId="tools" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/tools" android:shortcutLongLabel="@string/tools">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="in.caskbasak.moneylearning"
+            android:targetClass="in.caskbasak.moneylearning.MainActivity" android:data="moneylearning://open/tools" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

@@ -18,9 +18,22 @@ describe('worker fetch', () => {
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('ok:/app');
   });
+  it('marks legacy pages noindex', async () => {
+    const res = await worker.fetch(new Request('https://x.in/loan-dscr-monitor/dashboard'), env());
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+  });
+  it('sends retired service and signup pages to education pages; login still works', async () => {
+    for (const [p, to] of [['/loan-dscr-monitor', '/resources'], ['/business-financial-health-monitor/signup', '/resources'], ['/appointment/', '/contact']]) {
+      const res = await worker.fetch(new Request('https://x.in' + p), env());
+      expect(res.status).toBe(301);
+      expect(res.headers.get('location')).toBe('https://x.in' + to);
+    }
+    const login = await worker.fetch(new Request('https://x.in/business-financial-health-monitor/login'), env());
+    expect(await login.text()).toBe('ok:/app');
+  });
   it('passes Astro pages straight to assets', async () => {
-    const res = await worker.fetch(new Request('https://x.in/loan-dscr-monitor'), env());
-    expect(await res.text()).toBe('ok:/loan-dscr-monitor');
+    const res = await worker.fetch(new Request('https://x.in/books'), env());
+    expect(await res.text()).toBe('ok:/books');
   });
   it('returns 404 JSON for unknown API', async () => {
     const res = await worker.fetch(new Request('https://x.in/api/unknown', { method: 'POST' }), env());

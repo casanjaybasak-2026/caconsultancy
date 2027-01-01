@@ -1,103 +1,116 @@
 // Post-build checks over dist/. Run `npm run build` first.
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { RETIRED } from '../../worker/routes';
+import { BOOKS, isOnSale } from '../../src/lib/catalog';
 
 const ORIGIN = 'https://ca-sk-basak-consultancy.in';
 const built = existsSync('dist/index.html');
 const fileFor = (path: string) => (path === '/' ? 'dist/index.html' : `dist${path}.html`);
 const html = (path: string) => readFileSync(fileFor(path), 'utf8');
-const oldLocs = [...readFileSync('tests/fixtures/old-sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
 const attr = (h: string, re: RegExp) => h.match(re)?.[1] ?? '';
+const oldLocs = [...readFileSync('tests/fixtures/old-sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
+const locs = built ? [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/') : [];
+const redirects = Object.fromEntries(readFileSync('public/_redirects', 'utf8').split('\n').filter((l) => l.startsWith('/') && !l.split(' ')[0].endsWith('/')).map((l) => l.split(' ').slice(0, 2)));
+const ld = (h: string) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const nodes = (h: string) => ld(h).flatMap((b) => b['@graph'] ?? [b]);
+
+describe('retired service pages', () => {
+  it('_redirects and the Worker agree', () => expect(redirects).toEqual(RETIRED));
+});
 
 describe.skipIf(!built)('built site', () => {
-  it('has every URL from the old sitemap', () => {
-    expect(oldLocs.length).toBeGreaterThan(30);
-    for (const p of oldLocs) expect(existsSync(fileFor(p)), p).toBe(true);
-  });
-
-  it('each old URL has h1, unique title, description and matching canonical', () => {
-    const titles = new Set<string>();
-    for (const p of oldLocs) {
-      const h = html(p);
-      const title = attr(h, /<title>([^<]+)<\/title>/);
-      expect(title, p).not.toBe('');
-      expect(titles.has(title), `duplicate title ${title}`).toBe(false);
-      titles.add(title);
-      expect(attr(h, /<meta name="description" content="([^"]+)"/).length, p).toBeGreaterThan(50);
-      expect(attr(h, /<link rel="canonical" href="([^"]+)"/), p).toBe(ORIGIN + (p === '/' ? '/' : p));
-      const h1 = h.slice(h.indexOf('<h1'), h.indexOf('</h1>'));
-      expect(h1.replace(/<[^>]+>/g, '').trim().length, `${p} h1`).toBeGreaterThan(0);
+  it('every URL from the old sitemap still exists or redirects to a live page', () => {
+    for (const p of oldLocs) expect(existsSync(fileFor(redirects[p] ?? p)), p).toBe(true);
+    for (const [from, to] of Object.entries(redirects)) {
+      expect(existsSync(fileFor(from)), `${from} must not be built`).toBe(false);
+      expect(redirects[to], `${to} must not redirect again`).toBeUndefined();
     }
   });
 
-  it('has the refund policy page', () => expect(existsSync('dist/refund-policy.html')).toBe(true));
+  it('sitemap and built public pages match', () => {
+    const pages = [...readdirSync('dist').filter((f) => f.endsWith('.html')).map((f) => '/' + f.slice(0, -5)), ...readdirSync('dist/resources').map((f) => '/resources/' + f.slice(0, -5))]
+      .map((p) => (p === '/index' ? '/' : p)).filter((p) => !['/404', '/app', '/offline'].includes(p));
+    expect([...locs].sort()).toEqual(pages.sort());
+  });
 
-  it('ships the legacy app alongside', () => {
+  it('each page has one h1, unique title and description, and a matching canonical', () => {
+    const titles = new Set<string>(), descs = new Set<string>();
+    for (const p of locs) {
+      const h = html(p);
+      const title = attr(h, /<title>([^<]+)<\/title>/), desc = attr(h, /<meta name="description" content="([^"]+)"/);
+      expect(title, p).not.toBe('');
+      expect(titles.has(title), `duplicate title ${title}`).toBe(false);
+      expect(descs.has(desc), `duplicate description ${p}`).toBe(false);
+      titles.add(title); descs.add(desc);
+      expect(desc.length, p).toBeGreaterThan(50);
+      expect(attr(h, /<link rel="canonical" href="([^"]+)"/), p).toBe(ORIGIN + p);
+      expect(h.match(/<h1[\s>]/g)?.length, `${p} h1`).toBe(1);
+      expect(h, p).not.toContain('content="noindex');
+    }
+  });
+
+  it('no internal link is broken or points to a retired page', () => {
+    for (const p of locs) for (const m of html(p).matchAll(/href="(\/[^"#?]*)/g)) {
+      const t = m[1];
+      expect(redirects[t], `${p} links to ${t}`).toBeUndefined();
+      expect(existsSync(fileFor(t)) || existsSync('dist' + t), `${p} links to ${t}`).toBe(true);
+    }
+  });
+
+  it('offers no services, fees or ads anywhere', () => {
+    for (const p of [...locs, 'llms']) {
+      const h = p === 'llms' ? readFileSync('dist/llms.txt', 'utf8') : html(p);
+      expect(h, p).not.toMatch(/book a consultation|₹1,000|₹399|Financial Consultant|AccountingService|ProfessionalService|wa\.me\/918910854259|checkout\.razorpay|adsbygoogle/i);
+    }
+  });
+
+  it('a Buy on Amazon button shows only for books with a live link', () => {
+    for (const p of ['/', '/books']) expect(html(p).match(/data-amazon="/g)?.length ?? 0, p).toBe(BOOKS.filter(isOnSale).length);
+  });
+
+  it('existing subscribers and admin keep the legacy app', () => {
     expect(existsSync('dist/app.html')).toBe(true);
     expect(existsSync('dist/assets/index-uS2jb-ZE.js')).toBe(true);
     expect(existsSync('dist/404.html')).toBe(true);
   });
+});
 
-  it('booking page shows the fee, loads Razorpay and has the form fields', () => {
-    const h = html('/appointment');
-    expect(h).toContain('Consultation fee ₹1,000 (incl. GST)');
-    expect(h).toContain('checkout.razorpay.com/v1/checkout.js');
-    for (const n of ['name', 'email', 'phone', 'website']) expect(h).toContain(`name="${n}"`);
-  });
-
-  it('success/failed pages are noindex; success has the WhatsApp hook', () => {
-    for (const p of ['/booking/success', '/booking/failed']) expect(html(p)).toContain('noindex');
-    expect(html('/booking/success')).toContain('data-ref');
-  });
-
-  it('no secret names or keys leak into built files', () => {
-    for (const p of ['/', '/appointment', '/contact']) {
-      const h = html(p);
-      expect(h).not.toMatch(/RAZORPAY_KEY_SECRET|service_role|re_[A-Za-z0-9]{20}/);
+describe.skipIf(!built)('structured data', () => {
+  it('parses, uses one @graph per page, and every @id reference resolves somewhere on the site', () => {
+    const defined = new Set<string>(), used: [string, string][] = [];
+    const walk = (n: any, p: string, top: boolean) => {
+      if (Array.isArray(n)) return n.forEach((x) => walk(x, p, top));
+      if (!n || typeof n !== 'object') return;
+      if (n['@id']) (Object.keys(n).length > 1 ? defined.add(n['@id']) : used.push([p, n['@id']]));
+      Object.values(n).forEach((v) => walk(v, p, false));
+    };
+    for (const p of locs) {
+      expect(ld(html(p)).length, p).toBeLessThanOrEqual(1);
+      walk(nodes(html(p)), p, true);
     }
+    for (const [p, id] of used) expect(defined.has(id), `${p} → ${id}`).toBe(true);
+  });
+  it('has the right types on key pages', () => {
+    const t = (p: string) => nodes(html(p)).map((n: any) => n['@type']);
+    expect(t('/')).toEqual(expect.arrayContaining(['WebSite', 'Organization', 'Person']));
+    expect(t('/books').filter((x: string) => x === 'Book')).toHaveLength(BOOKS.length);
+    expect(t('/courses').filter((x: string) => x === 'Course')).toHaveLength(4);
+    expect(t('/about')).toContain('Person');
+    expect(t(locs.find((l) => l.startsWith('/resources/'))!)).toEqual(expect.arrayContaining(['Article', 'BreadcrumbList']));
   });
 });
 
-describe.skipIf(!built)('SEO / GEO files', () => {
-  const ldBlocks = (h: string) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  const types = (h: string) => ldBlocks(h).flatMap((b) => (b['@graph'] ?? [b]).flatMap((n: any) => [n['@type']].flat()));
-
-  it('every JSON-LD block parses and uses one @graph per page', () => {
-    for (const p of oldLocs) {
-      const blocks = ldBlocks(html(p));
-      expect(blocks.length, p).toBeLessThanOrEqual(1);
-      for (const b of blocks) expect(b['@context']).toBe('https://schema.org');
-    }
-  });
-
-  it('home has AccountingService, WebSite, Person, FAQPage', () => {
-    const t = types(html('/'));
-    for (const x of ['AccountingService', 'WebSite', 'Person', 'FAQPage']) expect(t).toContain(x);
-  });
-
-  it('articles have Article (with speakable) and BreadcrumbList', () => {
-    const p = oldLocs.find((l) => l.startsWith('/resources/'))!;
-    const t = types(html(p));
-    expect(t).toContain('Article');
-    expect(t).toContain('BreadcrumbList');
-    expect(html(p)).toContain('article-summary');
-  });
-
-  it('sitemap lists every old URL plus refund policy, but no booking or legacy routes', () => {
-    const sm = readFileSync('dist/sitemap.xml', 'utf8');
-    for (const p of oldLocs) expect(sm, p).toContain(`<loc>${ORIGIN}${p === '/' ? '/' : p}</loc>`);
-    expect(sm).toContain('/refund-policy');
-    expect(sm).not.toMatch(/\/booking\/|\/admin|\/signup|\/dashboard/);
-  });
-
-  it('robots keeps old disallows and blocks booking/api; llms.txt exists', () => {
+describe.skipIf(!built)('robots and llms.txt', () => {
+  it('robots blocks private routes but no public page', () => {
     const r = readFileSync('dist/robots.txt', 'utf8');
-    for (const d of ['Disallow: /admin', 'Disallow: /manage', 'Disallow: /*/signup', 'Disallow: /booking/', 'Disallow: /api/', 'Sitemap: https://ca-sk-basak-consultancy.in/sitemap.xml']) expect(r).toContain(d);
-    // No Disallow rule may prefix-match a public page such as /appointment
+    for (const d of ['Disallow: /admin', 'Disallow: /manage', 'Disallow: /api/', `Sitemap: ${ORIGIN}/sitemap.xml`]) expect(r).toContain(d);
     const rules = [...r.matchAll(/^Disallow: (\S+)$/gm)].map((m) => m[1]).filter((d) => !d.includes('*') && !d.endsWith('$'));
-    for (const p of oldLocs) for (const d of rules) expect(p.startsWith(d), `${d} blocks ${p}`).toBe(false);
+    for (const p of locs) for (const d of rules) expect(p.startsWith(d), `${d} blocks ${p}`).toBe(false);
+  });
+  it('llms.txt describes the education site', () => {
     const l = readFileSync('dist/llms.txt', 'utf8');
-    expect(l).toMatch(/^# CA S K Basak/);
-    expect(l).toContain('/appointment');
+    expect(l).toMatch(/^# CA Sanjay Basak/);
+    expect(l).toContain('does not offer audit');
   });
 });

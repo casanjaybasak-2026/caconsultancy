@@ -28,9 +28,7 @@ const ogImage = `${SITE.url}/og-image.png`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="author" content="CA S K Basak" />
-    <meta name="geo.region" content="IN-WB" />
-    <meta name="geo.placename" content="Jagatdal" />
+    <meta name="author" content="CA Sanjay Basak" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
@@ -41,7 +39,7 @@ const ogImage = `${SITE.url}/og-image.png`;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CA S K Basak, Chartered Accountant & Financial Consultant" />
+    <meta property="og:image:alt" content="CA Sanjay Basak, FCA: money books, courses, videos and free tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:title" content={title} />
@@ -58,7 +56,7 @@ const ogImage = `${SITE.url}/og-image.png`;
 
     {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph(jsonLd)).replace(/</g, '\\u003c')} />}
 
-    {!noindex && ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>}
+    {SITE.adsEnabled && !noindex && ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>}
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
     <script is:inline define:vars={{ ga: SITE.gaId }}>
       window.dataLayer = window.dataLayer || [];
@@ -75,6 +73,7 @@ const ogImage = `${SITE.url}/og-image.png`;
     <Footer />
     <LinaChat />
     <script>import '../scripts/motion';</script>
+    <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-amazon]');if(a&&window.gtag)gtag('event','amazon_click',{book_id:a.dataset.amazon})})</script>
     <script is:inline>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
   </body>
 </html>

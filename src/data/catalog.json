@@ -16,7 +16,19 @@
         "Executor guide 72h/30d/year"
       ],
       "publishedDate": "",
-      "promoVideoUrl": "https://youtube.com/shorts/zrKNa4hC8K4"
+      "promoVideoUrl": "https://youtube.com/shorts/zrKNa4hC8K4",
+      "label": "For couples 60+ · Large print",
+      "description": "Record accounts, income dates, bills, documents and final wishes together, in short calm sessions — without ever writing a password in the book.",
+      "coverWebp": "/images/book1-cover.webp",
+      "coverAlt": "Cover of Our Final Affairs Money Organizer, a large-print workbook for couples",
+      "pages": 82,
+      "specs": "82 pages · 8.5×11 in · 14pt large print",
+      "checks": [
+        "Couples conversation prompts before the paperwork",
+        "Accounts register, income calendar, survivor-change table",
+        "Bills & subscriptions keep-or-cancel sweep",
+        "Executor guide: first 72 hours, 30 days, first year"
+      ]
     },
     {
       "id": "book-2",
@@ -34,7 +46,19 @@
         "2FA + legacy + scam shield"
       ],
       "publishedDate": "",
-      "promoVideoUrl": "https://youtube.com/shorts/TDHEdaXAV64"
+      "promoVideoUrl": "https://youtube.com/shorts/TDHEdaXAV64",
+      "label": "For seniors · Large print",
+      "description": "Map bank, pension, insurance and online accounts in one calm place using password hints only — never full passwords, PINs or account numbers.",
+      "coverWebp": "/images/book2-cover.webp",
+      "coverAlt": "Cover of Digital Accounts Organizer for Seniors, a large-print password-hint workbook",
+      "pages": 128,
+      "specs": "128 pages · 8.5×11 in · 14pt large print",
+      "checks": [
+        "The five master accounts that control the rest",
+        "Autopay list and subscription keep-or-cancel sweep",
+        "Two-step verification, recovery codes, legacy contacts",
+        "Scam checks and an official who-to-call page"
+      ]
     }
   ],
   "courses": [
@@ -52,7 +76,8 @@
         "Daily 5-minute routine",
         "Worksheets + tracker"
       ],
-      "promoVideoUrl": "https://youtube.com/shorts/616oQXGpbb8"
+      "promoVideoUrl": "https://youtube.com/shorts/616oQXGpbb8",
+      "description": "One notebook calculation a day: salary-day division, daily shop accounts, weekly money review."
     },
     {
       "id": "course-1",
@@ -62,7 +87,8 @@
       "price": "Free starters · paid waitlist",
       "youtubeUrl": "",
       "courseUrl": "/courses",
-      "audience": "Salaried families India"
+      "audience": "Salaried families India",
+      "description": "Understand your payslip and tax papers in plain language. Concepts only, so you ask better questions."
     },
     {
       "id": "course-3",
@@ -72,7 +98,8 @@
       "price": "Concepts only · waitlist",
       "youtubeUrl": "",
       "courseUrl": "/courses",
-      "audience": "Small shop owners"
+      "audience": "Small shop owners",
+      "description": "What GST collection really means for your cash and profit. Concepts only, no filing service."
     },
     {
       "id": "course-4",
@@ -82,7 +109,8 @@
       "price": "Workbook-led · waitlist",
       "youtubeUrl": "",
       "courseUrl": "/courses",
-      "audience": "Retirees 60+"
+      "audience": "Retirees 60+",
+      "description": "Organise pension, bank, insurance and documents calmly, workbook in hand."
     }
   ],
   "videos": [

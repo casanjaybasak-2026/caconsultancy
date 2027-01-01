@@ -4,9 +4,9 @@ import Icon from './Icon.astro';
 import { getSiteConfig } from '../lib/content';
 const cfg = await getSiteConfig();
 const year = new Date().getFullYear();
-const explore = [['/', 'Home'], ['/books', 'Books'], ['/courses', 'Courses'], ['/learn', 'Learn'], ['/videos', 'Videos'], ['/tools', 'Tools'], ['/about', 'About']];
+const explore = [['/', 'Home'], ['/books', 'Books'], ['/courses', 'Courses'], ['/learn', 'Learn'], ['/videos', 'Videos'], ['/resources', 'Guides'], ['/tools', 'Tools'], ['/about', 'About'], ['/contact', 'Contact']];
 const tools = [['/income-tax-regime-calculator', 'Tax regime calculator'], ['/books', 'Large-print workbooks'], ['/courses', 'Educational courses'], ['/videos', 'Short video lessons']];
-const legal = [['/privacy-policy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/refund-policy', 'Refund & cancellation'], ['/disclaimer', 'Disclaimer'], ['/cookie-policy', 'Cookie policy']];
+const legal = [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/refund-policy', 'Refund & cancellation'], ['/disclaimer', 'Disclaimer'], ['/cookie-policy', 'Cookie policy']];
 ---
 <footer class="bg-navy-deep text-paper/75">
   <div class="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">

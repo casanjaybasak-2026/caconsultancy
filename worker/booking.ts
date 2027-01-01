@@ -1,7 +1,7 @@
 import type { Env } from './env';
 import { json } from './http';
-import { createOrder, fetchPayment, capturePayment, feePaise, verifyCheckoutSignature, verifyWebhookSignature } from './razorpay';
-import { insertPendingBooking, markPaid, markFailed, getByOrder, insertEnquiry } from './db';
+import { fetchPayment, capturePayment, feePaise, verifyCheckoutSignature, verifyWebhookSignature } from './razorpay';
+import { markPaid, markFailed, getByOrder, insertEnquiry } from './db';
 import { sendBookingEmails, sendEnquiryEmail, bookingRef } from './email';
 import { notifyOwner, waLink } from './notify';
 
@@ -63,23 +63,6 @@ async function readJson(req: Request): Promise<unknown> {
   try { return await req.json(); } catch { return null; }
 }
 
-export async function handleOrder(req: Request, env: Env): Promise<Response> {
-  const v = validateBookingInput(await readJson(req));
-  if (!v.ok) return json({ errors: v.errors }, 400);
-
-  const receipt = 'appt_' + crypto.randomUUID().slice(0, 12);
-  const order = await createOrder(env, { receipt, notes: { purpose: 'Consultation booking', name: v.value.name, email: v.value.email } });
-  const booking = await insertPendingBooking(env, v.value, order.id, order.amount);
-  return json({
-    order_id: order.id,
-    key_id: env.RAZORPAY_KEY_ID,
-    amount: order.amount,
-    currency: 'INR',
-    booking_id: booking.id,
-    prefill: { name: v.value.name, email: v.value.email, contact: v.value.phone },
-  });
-}
-
 /** Confirms a payment with Razorpay, captures if needed, marks paid once and emails once. */
 async function settle(env: Env, orderId: string, paymentId: string): Promise<{ ok: true; ref: string } | { ok: false; error: string }> {
   const payment = await fetchPayment(env, paymentId);
@@ -139,7 +122,7 @@ export function validateEnquiry(body: unknown): { ok: true; value: { name: strin
   const name = str(b.name, 100), email = str(b.email, 200), phone = str(b.phone, 20), message = str(b.message, 1000);
   if (name.length < 2) errors.name = 'Please enter your name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Please enter a valid email address.';
-  if (!/^[0-9+\-\s()]{7,15}$/.test(phone)) errors.phone = 'Please enter a valid mobile number.';
+  if (phone && !/^[0-9+\-\s()]{7,15}$/.test(phone)) errors.phone = 'Please enter a valid mobile number.';
   if (message.length < 5) errors.message = 'Please enter a message.';
   if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: { name, email, phone, service: str(b.service, 100) || null, message } };
@@ -151,7 +134,7 @@ export async function handleEnquiry(req: Request, env: Env): Promise<Response> {
   const e = await insertEnquiry(env, v.value);
   await Promise.all([
     sendEnquiryEmail(env, e),
-    notifyOwner(env, `📩 New enquiry from ${e.name} · ${e.phone}\nWhatsApp: ${waLink(e.phone.startsWith('+') ? e.phone : '+91' + e.phone.replace(/\D/g, '').slice(-10))}\n${e.service ?? ''}\n${e.message.slice(0, 300)}\nAll enquiries: ${env.SITE_URL}/manage`),
+    notifyOwner(env, `📩 New website message from ${e.name} · ${e.email}${e.phone ? `\nWhatsApp: ${waLink(e.phone.startsWith('+') ? e.phone : '+91' + e.phone.replace(/\D/g, '').slice(-10))}` : ''}\n${e.service ?? ''}\n${e.message.slice(0, 300)}\nAll enquiries: ${env.SITE_URL}/manage`),
   ]);
   return json({ ok: true });
 }

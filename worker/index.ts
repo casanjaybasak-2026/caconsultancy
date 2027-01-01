@@ -1,7 +1,7 @@
 import type { Env } from './env';
 import { json } from './http';
-import { isLegacyRoute } from './routes';
-import { handleOrder, handleVerify, handleWebhook, handleEnquiry } from './booking';
+import { isLegacyRoute, retiredRedirect } from './routes';
+import { handleVerify, handleWebhook, handleEnquiry } from './booking';
 import { handleManage } from './manage';
 import { handleChat } from './chat';
 
@@ -13,7 +13,8 @@ export default {
       if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
       try {
         switch (url.pathname) {
-          case '/api/booking/order': return await handleOrder(req, env);
+          // New bookings are closed. Verify and webhook stay so earlier payments and refunds still settle.
+          case '/api/booking/order': return json({ error: 'Bookings are closed. This website offers education only.' }, 410);
           case '/api/booking/verify': return await handleVerify(req, env);
           case '/api/booking/webhook': return await handleWebhook(req, env);
           case '/api/enquiry': return await handleEnquiry(req, env);
@@ -31,9 +32,14 @@ export default {
       return handleManage(req, env);
     }
 
+    const moved = retiredRedirect(url.pathname);
+    if (moved) return Response.redirect(new URL(moved, url).toString(), 301);
+
     if (isLegacyRoute(url.pathname)) {
       const res = await env.ASSETS.fetch(new Request(new URL('/app', url), req));
-      return new Response(res.body, { status: 200, headers: res.headers });
+      const headers = new Headers(res.headers);
+      headers.set('X-Robots-Tag', 'noindex');
+      return new Response(res.body, { status: 200, headers });
     }
 
     return env.ASSETS.fetch(req);

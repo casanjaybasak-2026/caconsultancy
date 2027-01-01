@@ -1,6 +1,5 @@
 ---
 /** Floating "Chat with Lina" assistant. Talks to POST /api/chat (worker/chat.ts). */
-const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I would like to talk to CA Sanjay.');
 ---
 
 <div id="lina" class="lina" data-open="false">
@@ -14,7 +13,7 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
       <span class="lina-avatar lina-head-avatar" data-lina-avatar aria-hidden="true"><span class="lina-avatar-fallback">L</span><span class="lina-online"></span></span>
       <div class="lina-head-text">
         <p class="lina-name">Lina</p>
-        <p class="lina-sub">CA Sanjay's virtual assistant · AI</p>
+        <p class="lina-sub">Learning assistant · AI</p>
       </div>
       <button id="lina-close" class="lina-x" type="button" aria-label="Close chat">✕</button>
     </header>
@@ -22,9 +21,9 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
     <div id="lina-log" class="lina-log" aria-live="polite"></div>
 
     <div class="lina-quick" id="lina-quick">
-      <button type="button" data-q="What documents do I need for ITR?">ITR documents</button>
-      <button type="button" data-q="I want to book a consultation">Book consultation</button>
-      <button type="button" data-q="What services do you offer?">Services</button>
+      <button type="button" data-q="Which books do you have?">Books</button>
+      <button type="button" data-q="Tell me about the courses">Courses</button>
+      <button type="button" data-q="What free tools and videos are there?">Free tools and videos</button>
     </div>
 
     <form id="lina-form" class="lina-form" autocomplete="off">
@@ -33,8 +32,8 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
     </form>
 
     <footer class="lina-foot">
-      <a href={WHATSAPP} target="_blank" rel="noopener">Continue on WhatsApp</a>
-      <span>General information only, not professional advice. Don't share PAN, Aadhaar or bank details here.</span>
+      <a href="/contact">Send a message instead</a>
+      <span>General education only, not professional advice. Don't share PAN, Aadhaar or bank details here.</span>
     </footer>
   </section>
 </div>
@@ -89,7 +88,7 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
 
 <script>
   type Msg = { role: 'user' | 'assistant'; content: string };
-  const KEY = 'lina-chat-v1';
+  const KEY = 'lina-chat-v2';
   const root = document.getElementById('lina')!;
   const panel = document.getElementById('lina-panel')!;
   const toggle = document.getElementById('lina-toggle')!;
@@ -100,7 +99,7 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
   const send = form.querySelector('button') as HTMLButtonElement;
   const quick = document.getElementById('lina-quick')!;
 
-  const GREETING = "Hi! I'm Lina, CA Sanjay's assistant. I can help with ITR, GST, documents and booking a consultation. How can I help you today?";
+  const GREETING = "Hi! I'm Lina, CA Sanjay's assistant. I can help you find the right book, course, video, guide or free tool. What would you like to learn?";
 
   let history: Msg[] = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { history = []; }
@@ -155,13 +154,13 @@ const WHATSAPP = 'https://wa.me/918910854259?text=' + encodeURIComponent('Hi, I 
         body: JSON.stringify({ messages: history }),
       });
       const data = await res.json().catch(() => ({}));
-      const reply = (data && (data.reply || data.error)) || 'Sorry, something went wrong. Please message us on WhatsApp.';
+      const reply = (data && (data.reply || data.error)) || 'Sorry, something went wrong. Please use the contact page.';
       typing.remove();
       if (data && data.reply) { history.push({ role: 'assistant', content: reply }); save(); }
       bubble(reply, 'lina-bot');
     } catch {
       typing.remove();
-      bubble('I could not connect. Please check your internet or message us on WhatsApp.', 'lina-bot');
+      bubble('I could not connect. Please check your internet or use the contact page.', 'lina-bot');
     } finally {
       send.disabled = false;
       input.focus();

@@ -50,6 +50,10 @@ describe.skipIf(!built)('built site', () => {
     }
   });
 
+  it('the Lina button keeps a name on phones, where its text is hidden', () => {
+    for (const p of locs) expect(html(p), p).toMatch(/<button id="lina-toggle"[^>]*aria-label="Chat with Lina"/);
+  });
+
   it('no internal link is broken or points to a retired page', () => {
     for (const p of locs) for (const m of html(p).matchAll(/href="(\/[^"#?]*)/g)) {
       const t = m[1];

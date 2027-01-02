@@ -7,9 +7,9 @@ import { SITE } from '../config/site';
 import { abs, faqJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 const path = '/income-tax-regime-calculator';
-const title = 'Old vs New Tax Regime Calculator 2026-27 for Salaried | CA S K Basak';
+const title = 'Old vs New Tax Regime Calculator 2026-27 for Salaried | CA Sanjay Basak';
 const description = 'Free calculator for salaried employees: compare income tax under the old and new regimes for tax year 2026-27 and FY 2025-26, with HRA, 80C, 80D, home loan and NPS.';
-const crumbs: [string, string][] = [['Home', '/'], ['Individuals', '/individuals'], ['Tax regime calculator', path]];
+const crumbs: [string, string][] = [['Home', '/'], ['Tools', '/tools'], ['Tax regime calculator', path]];
 const faqs = [
   { question: 'Which tax regime is better for a salaried employee in 2026-27?', answer: 'It depends on your deductions. Under the new regime, a salary of up to ₹12,75,000 with no other income has no tax because of the ₹75,000 standard deduction and the ₹60,000 rebate. The old regime can still cost less when you have large HRA, 80C, 80D, NPS and home-loan interest claims. Enter your figures in the calculator to see both.' },
   { question: 'What are the new regime slabs for tax year 2026-27?', answer: 'Nil up to ₹4 lakh, 5% from ₹4 to 8 lakh, 10% from ₹8 to 12 lakh, 15% from ₹12 to 16 lakh, 20% from ₹16 to 20 lakh, 25% from ₹20 to 24 lakh and 30% above ₹24 lakh (section 202 of the Income-tax Act, 2025). These are the same slabs as FY 2025-26.' },
@@ -157,9 +157,9 @@ const faqs = [
           </div>
         </div>
         <div class="card mt-6 p-6">
-          <h2 class="text-xl">Want a CA to check it?</h2>
-          <p class="mt-2 text-[15px]">CA S K Basak can go through your Form 16 and AIS, confirm what you can claim, and tell you which regime to choose for the year.</p>
-          <a href="/appointment" class="btn-primary mt-4">Book a consultation · ₹{SITE.feeRupees.toLocaleString('en-IN')}</a>
+          <h2 class="text-xl">Want to understand the terms?</h2>
+          <p class="mt-2 text-[15px]">The Salary Tax Basics course explains Form 16, TDS, both regimes and common deductions in plain language. Education only.</p>
+          <a href="/courses/salary-tax-basics" class="btn-primary mt-4">See the course</a>
         </div>
       </aside>
     </div>
@@ -181,7 +181,7 @@ const faqs = [
     </div>
   </section>
 
-  <CtaBand title="Choosing a regime is only the start" body="Book a one-to-one consultation for your return, a tax notice, or planning next year’s investments." />
+  <CtaBand />
 </Base>
 
 <script>

@@ -1,0 +1,17 @@
+---
+import type { Book } from '../data/products';
+import BookStatus from './BookStatus.astro';
+interface Props { book: Book }
+const { book: b } = Astro.props;
+const href = `/books/${b.slug}`;
+---
+<article class="card card-hover book-card">
+  <div class="book-panel"><img src={b.cover} alt={b.coverAlt} width="400" height="600" loading="lazy" class="book-cover-img"></div>
+  <div class="book-body"><p class="eyebrow">{b.audience}</p><h3 class="mt-2 text-2xl sm:text-[28px]"><a href={href} class="text-navy-deep no-underline hover:underline">{b.title}</a></h3>
+    <p class="mt-1 italic text-muted">{b.subtitle}</p><p class="mt-4">{b.description}</p>
+    <ul class="book-checks">{b.points.map((p) => <li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>{p}</li>)}</ul>
+    <p class="mt-6 font-display text-xl text-navy-deep">{b.price}</p><p class="text-sm text-muted">{b.spec}</p>
+    <BookStatus amazonUrl={b.amazonUrl} title={b.title} />
+    <p class="mt-4"><a href={href} class="font-semibold" aria-label={`More about ${b.title}`}>What is inside this book</a></p>
+  </div>
+</article>

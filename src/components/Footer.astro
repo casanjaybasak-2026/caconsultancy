@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { getSiteConfig } from '../lib/content';
 const cfg = await getSiteConfig();
 const year = new Date().getFullYear();
-const explore = [['/', 'Home'], ['/books', 'Books'], ['/courses', 'Courses'], ['/learn', 'Learn'], ['/videos', 'Videos'], ['/tools', 'Tools'], ['/about', 'About']];
+const explore = [['/', 'Home'], ['/books', 'Books'], ['/courses', 'Courses'], ['/learn', 'Learn'], ['/videos', 'Videos'], ['/tools', 'Tools'], ['/resources', 'Guides'], ['/about', 'About'], ['/contact', 'Contact']];
 const tools = [['/income-tax-regime-calculator', 'Tax regime calculator'], ['/books', 'Large-print workbooks'], ['/courses', 'Educational courses'], ['/videos', 'Short video lessons']];
 const legal = [['/privacy-policy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/refund-policy', 'Refund & cancellation'], ['/disclaimer', 'Disclaimer'], ['/cookie-policy', 'Cookie policy']];
 ---
@@ -16,7 +16,7 @@ const legal = [['/privacy-policy', 'Privacy policy'], ['/terms', 'Terms of use']
       <address class="not-italic space-y-2.5 text-sm">
         {cfg.contact_phone && <a href={`tel:${cfg.contact_phone.replace(/\s/g, '')}`} class="flex items-center gap-2.5 text-paper/85 no-underline hover:text-gold-soft"><Icon name="phone" size={16} />{cfg.contact_phone}</a>}
         {cfg.contact_email && <a href={`mailto:${cfg.contact_email}`} class="flex items-center gap-2.5 text-paper/85 no-underline hover:text-gold-soft"><Icon name="mail" size={16} />{cfg.contact_email}</a>}
-        <p class="flex items-start gap-2.5"><Icon name="pin" size={16} class="mt-0.5 shrink-0" />{cfg.office_address}</p>
+        <p class="flex items-start gap-2.5"><Icon name="pin" size={16} class="mt-0.5 shrink-0" />Kolkata, West Bengal, India</p>
       </address>
     </div>
     <nav aria-label="Explore">
@@ -34,7 +34,7 @@ const legal = [['/privacy-policy', 'Privacy policy'], ['/terms', 'Terms of use']
   </div>
   <div class="border-t border-paper/10">
     <div class="container-x flex flex-col gap-2 py-6 text-xs text-paper/55 sm:flex-row sm:justify-between">
-      <p>© {year} Basak &amp; Co (Proprietor: CA Sanjay Kumar Basak). Udyam: UDYAM-WB-18-0231621. All rights reserved.</p>
+      <p>© {year} CA Sanjay Basak, FCA. Published by Basak &amp; Co (Proprietor: Sanjay Kumar Basak). Udyam: UDYAM-WB-18-0231621. All rights reserved.</p>
       <p>General education only. Not personal financial, tax, investment, legal or loan advice. No audit, tax filing, GST filing or client services are offered through this website.</p>
     </div>
   </div>

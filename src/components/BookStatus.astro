@@ -1,0 +1,7 @@
+---
+interface Props { amazonUrl: string; title: string }
+const { amazonUrl, title } = Astro.props;
+---
+<p class="mt-4">{amazonUrl
+  ? <a class="btn-gold" href={amazonUrl} rel="noopener" target="_blank" aria-label={`Buy ${title} on Amazon`}>Buy on Amazon</a>
+  : <span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span>}</p>

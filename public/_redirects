@@ -1,0 +1,11 @@
+# The site offers only books, courses, videos and free tools. Old service pages go to the nearest current page.
+/services / 301
+/appointment / 301
+/individuals /courses 301
+/business /courses 301
+/business-financial-health-monitor /tools 301
+/loan-dscr-monitor /tools 301
+/cash-flow-monitor /tools 301
+/receivable-payable-monitor /tools 301
+/cma-bank-renewal-monitor /tools 301
+/monthly-mis-cfo-dashboard /tools 301

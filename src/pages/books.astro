@@ -1,20 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import { BOOKS } from '../data/products';
 ---
-<Base title="Books | CA Sanjay Basak, FCA" description="Two large-print money workbooks for couples 60+ and seniors, by CA Sanjay Basak, FCA." path="/books">
+<Base title="Large-Print Money Workbooks for Seniors | CA Sanjay Basak, FCA" description="Two large-print money workbooks for couples 60+ and seniors, by CA Sanjay Basak, FCA." path="/books">
 <section class="hero-navy"><div class="container-x hero-anim py-16 sm:py-20"><p class="chip">The workbooks</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">Books that organise a lifetime of money papers.</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Large print, wide writing rows, honest safety rules. Amazon links appear only after each listing is confirmed live.</p></div></section>
-<section class="section"><div class="container-x"><div class="grid gap-8"><article class="card card-hover book-card">
-<div class="book-panel"><img src="/images/book1-cover.jpg" alt="Cover of Our Final Affairs Money Organizer, a large-print workbook for couples" width="400" height="600" loading="lazy" class="book-cover-img"></div>
-<div class="book-body"><p class="eyebrow">For couples 60+ · Large print</p><h3 class="mt-2 text-2xl sm:text-[28px]">Our Final Affairs Money Organizer</h3>
-<p class="mt-1 italic text-muted">A Large-Print Workbook for Couples to Record Accounts, Bills, Documents, and Final Wishes</p><p class="mt-4">Record accounts, income dates, bills, documents and final wishes together, in short calm sessions — without ever writing a password in the book.</p>
-<ul class="book-checks"><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Couples conversation prompts before the paperwork</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Accounts register, income calendar, survivor-change table</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Bills & subscriptions keep-or-cancel sweep</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Executor guide: first 72 hours, 30 days, first year</li></ul>
-<p class="mt-6 font-display text-xl text-navy-deep">Paperback $16.99 · Kindle $6.99</p><p class="text-sm text-muted">82 pages · 8.5×11 in · 14pt large print</p>
-<p class="mt-4"><span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span></p></div></article><article class="card card-hover book-card">
-<div class="book-panel"><img src="/images/book2-cover.jpg" alt="Cover of Digital Accounts Organizer for Seniors, a large-print password-hint workbook" width="400" height="600" loading="lazy" class="book-cover-img"></div>
-<div class="book-body"><p class="eyebrow">For seniors · Large print</p><h3 class="mt-2 text-2xl sm:text-[28px]">Digital Accounts Organizer for Seniors</h3>
-<p class="mt-1 italic text-muted">A Large-Print Password-Hint Workbook — Without Writing Full Passwords</p><p class="mt-4">Map bank, pension, insurance and online accounts in one calm place using password hints only — never full passwords, PINs or account numbers.</p>
-<ul class="book-checks"><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>The five master accounts that control the rest</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Autopay list and subscription keep-or-cancel sweep</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Two-step verification, recovery codes, legacy contacts</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Scam checks and an official who-to-call page</li></ul>
-<p class="mt-6 font-display text-xl text-navy-deep">Paperback $12.99 · Kindle $5.99</p><p class="text-sm text-muted">128 pages · 8.5×11 in · 14pt large print</p>
-<p class="mt-4"><span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span></p></div></article></div></div></section>
+<section class="section"><div class="container-x"><div class="grid gap-8">{BOOKS.map((b) => <BookCard book={b} />)}</div></div></section>
 <section class="section"><div class="container-x"><h2 class="font-display text-3xl text-navy-deep">Watch the promos</h2><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/zrKNa4hC8K4" rel="noopener" target="_blank">▶ Watch Book 1 promo on YouTube</a></p><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/TDHEdaXAV64" rel="noopener" target="_blank">▶ Watch Book 2 promo on YouTube</a></p><p class="mt-4 text-sm">AI voice · General education only</p></div></section></Base>

@@ -1,6 +1,6 @@
-# CA S K Basak — https://ca-sk-basak-consultancy.in
+# CA Sanjay Basak, FCA — https://ca-sk-basak-consultancy.in
 # Public pages are open to search engines and AI search/answer assistants so the
-# practice can be found and cited. Account, admin, payment and API routes are excluded.
+# books and courses can be found and cited. Account, admin, payment and API routes are excluded.
 
 User-agent: *
 Allow: /

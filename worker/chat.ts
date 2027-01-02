@@ -73,7 +73,7 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
   if (visitorCount > PER_VISITOR_DAILY || globalCount > GLOBAL_DAILY) {
     return json({
       reply:
-        "I've reached my chat limit for today. Please message CA Sanjay on WhatsApp at https://wa.me/918910854259 or book a consultation at https://ca-sk-basak-consultancy.in/appointment.",
+        "I've reached my chat limit for today. Please use the contact page: https://ca-sk-basak-consultancy.in/contact",
       limited: true,
     });
   }

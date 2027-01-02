@@ -1,12 +1,12 @@
-Information published on this website is general in nature and intended to introduce the services offered by CA S K Basak. It does not amount to personalised professional advice and does not automatically create a client-professional relationship.
+Information published on this website is general education by CA Sanjay Basak, FCA. No audit, tax filing, GST filing or client services are offered through this website. It does not amount to personalised professional advice and does not automatically create a client-professional relationship.
 
 ## No guarantees
 
 This website does not guarantee any specific tax outcome, investment return, or loan approval. Loan approval is entirely at the discretion of the relevant lender. Any figures, examples or illustrations are general in nature.
 
-## Professional engagement required
+## Your own situation
 
-Any advice specific to your situation is provided only after a formal consultation and review of your facts and documents, under a distinct professional engagement.
+For advice specific to your situation, consult a professional who can review your facts and documents.
 
 ## Jurisdiction
 

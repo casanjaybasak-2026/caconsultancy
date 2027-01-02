@@ -1,46 +1,42 @@
 import type { APIRoute } from 'astro';
-import { getArticles, getServices } from '../lib/content';
-import { MONITORS } from '../data/monitors';
-import { SITE } from '../config/site';
+import { getArticles } from '../lib/content';
+import { BOOKS, COURSES, isOnSale } from '../lib/catalog';
+import { SITE, YOUTUBE_URL } from '../config/site';
 
 export const GET: APIRoute = async () => {
-  const [articles, services] = await Promise.all([getArticles(), getServices()]);
+  const articles = await getArticles();
   const u = (p: string) => `${SITE.url}${p}`;
-  const body = `# CA S K Basak — Chartered Accountant & Financial Consultant (Kolkata, India)
+  const body = `# CA Sanjay Basak: money books, courses and video lessons
 
-> CA S K Basak is a Chartered Accountant (member of ICAI) based in Kolkata, West Bengal, providing income tax, GST, audit support, accounting, loan/CMA and project reports, MIS/virtual CFO and business advisory to individuals, professionals and MSMEs across India. One-to-one consultations cost ₹1,000 including GST and can be booked and paid online.
+> Education site by CA Sanjay Kumar Basak, FCA, a Chartered Accountant since 2002. It offers large-print money workbooks, education-only courses, one-minute video lessons, free guides and a tax regime calculator. It does not offer audit, tax filing, GST filing, consultations or any other client service.
 
 Key facts:
-- Location: Kolkata, West Bengal, India; most work is handled remotely for clients anywhere in India.
-- Clients: salaried individuals, professionals, MSMEs, startups, traders and companies.
-- Consultation: ₹1,000 incl. GST, paid via Razorpay; slot confirmed within one working day; Google Meet, phone or in person.
-- Monthly online monitoring tools for MSMEs (financial health, DSCR/loans, cash flow, receivables/payables, CMA readiness, MIS/CFO dashboard), plans from ₹399/month.
-- Content on this site is general information, not personalised advice.
+- Author: CA Sanjay Kumar Basak, FCA (also written CA S K Basak). Publisher: Basak & Co, West Bengal, India.
+- Books are sold on Amazon, not on this site.
+- Courses: free starter lessons, with a free waitlist for paid courses.
+- All content is general education, not personal advice.
 
-## Core pages
-- [Home](${u('/')}): overview of the practice, services and booking
-- [Services](${u('/services')}): all services with descriptions and how fees work
-- [Book a consultation](${u('/appointment')}): ₹1,000 one-to-one consultation, booking FAQs
-- [About CA S K Basak](${u('/about')}): profile, focus areas, memberships
-- [For individuals](${u('/individuals')}): income tax returns, regime choice, notices, planning
-- [Old vs new tax regime calculator](${u('/income-tax-regime-calculator')}): free calculator comparing salaried tax under both regimes for tax year 2026-27 and FY 2025-26
-- [For business & MSME](${u('/business')}): accounting, GST, CMA/project reports, MIS, valuation
+## Books
+${BOOKS.map((b) => `- [${b.title}](${u('/books')}#${b.id}): ${b.subtitle}. ${isOnSale(b) ? `On Amazon: ${b.amazonUrl}` : 'Coming soon on Amazon.'}`).join('\n')}
+
+## Courses
+${COURSES.map((c) => `- [${c.title}](${u('/courses')}): ${c.description}`).join('\n')}
+
+## Learn
+- [Start here](${u('/learn')}): the learning path
+- [Videos](${u('/videos')}): one-minute lessons, also on [YouTube](${YOUTUBE_URL})
+- [Free tools](${u('/tools')}): calculator and 7-day money tracker
+- [Old vs new tax regime calculator](${u('/income-tax-regime-calculator')}): compares salaried tax for tax year 2026-27 and FY 2025-26
+- [About the author](${u('/about')})
 - [Contact](${u('/contact')})
-
-## Services
-${services.map((s) => `- ${s.title}: ${s.description}`).join('\n')}
-
-## Monthly monitoring tools
-${MONITORS.map((m) => `- [${m.nav}](${u('/' + m.slug)}): ${m.lead}`).join('\n')}
 
 ## Guides
 ${articles.map((a) => `- [${a.title}](${u('/resources/' + a.slug)}): ${a.excerpt}`).join('\n')}
 
 ## Policies
-- [Refund & cancellation policy](${u('/refund-policy')})
-- [Privacy policy](${u('/privacy-policy')})
-- [Terms of use](${u('/terms')})
 - [Disclaimer](${u('/disclaimer')})
+- [Privacy policy](${u('/privacy')})
+- [Terms of use](${u('/terms')})
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

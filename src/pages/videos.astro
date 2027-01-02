@@ -1,20 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
 ---
-<Base title="Videos | CA Sanjay Basak, FCA" description="One-minute money lessons on YouTube by CA Sanjay Basak, FCA." path="/videos">
+<Base title="One-Minute Money Lesson Videos | CA Sanjay Basak" description="Short YouTube lessons by CA Sanjay Basak, FCA on dividing your salary, the credit card minimum due trap and why GST collected is not your profit." path="/videos" jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Videos', '/videos']])]}>
 <section class="hero-navy"><div class="container-x py-16 sm:py-20"><p class="chip">One minute, one idea</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">Short lessons, reviewed scripts.</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Faceless, AI-voice narration from scripts reviewed for accuracy. Educational only.</p></div></section>
 <section class="section"><div class="container-x"><div class="grid gap-6 md:grid-cols-3"><article class="video-card card-hover p-7"><div class="flex items-start gap-4"><span class="play-badge" aria-hidden="true">▶</span>
 <div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">YouTube Short · 60 seconds</p>
-<h3 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/B3SWATzAFPA" rel="noopener">₹30,000 Salary? Do This Before Spending</a></h3>
+<h2 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/B3SWATzAFPA" rel="noopener">₹30,000 Salary? Do This Before Spending</a></h2>
 <p class="mt-2 text-[15px] text-blue-soft">Salary-day division, one worked example.</p></div></div>
 <p class="mt-5 text-sm text-blue-soft">AI-voice narration from a reviewed script. Educational only.</p></article><article class="video-card card-hover p-7"><div class="flex items-start gap-4"><span class="play-badge" aria-hidden="true">▶</span>
 <div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">YouTube Short · 60 seconds</p>
-<h3 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/sZUTY1lcRIo" rel="noopener">Credit Card Minimum Due Trap</a></h3>
+<h2 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/sZUTY1lcRIo" rel="noopener">Credit Card Minimum Due Trap</a></h2>
 <p class="mt-2 text-[15px] text-blue-soft">Total due vs minimum due — the cost of the gap.</p></div></div>
 <p class="mt-5 text-sm text-blue-soft">AI-voice narration from a reviewed script. Educational only.</p></article><article class="video-card card-hover p-7"><div class="flex items-start gap-4"><span class="play-badge" aria-hidden="true">▶</span>
 <div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">YouTube Short · 60 seconds</p>
-<h3 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/7biEOoxY2zA" rel="noopener">GST Collection Is Not Your Profit</a></h3>
+<h2 class="mt-2 text-xl"><a class="text-white no-underline hover:underline" href="https://youtube.com/shorts/7biEOoxY2zA" rel="noopener">GST Collection Is Not Your Profit</a></h2>
 <p class="mt-2 text-[15px] text-blue-soft">Daily shop accounts + the GST buffer habit.</p></div></div>
 <p class="mt-5 text-sm text-blue-soft">AI-voice narration from a reviewed script. Educational only.</p></article></div><p class="mt-8"><a class="btn-primary" href="https://www.youtube.com/@casanjaybasak" rel="noopener">All videos on YouTube</a></p></div></section>
 <section class="section"><div class="container-x"><h2 class="font-display text-3xl text-navy-deep">Watch the promos</h2><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/zrKNa4hC8K4" rel="noopener" target="_blank">▶ Book 1 promo on YouTube</a></p><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/TDHEdaXAV64" rel="noopener" target="_blank">▶ Book 2 promo on YouTube</a></p><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/616oQXGpbb8" rel="noopener" target="_blank">▶ Course sampler promo on YouTube</a></p><p class="mt-4 text-sm">AI voice · General education only</p></div></section></Base>

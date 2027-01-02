@@ -1,0 +1,23 @@
+---
+import { isOnSale, type CatalogBook } from '../lib/catalog';
+interface Props { book: CatalogBook; heading?: 'h2' | 'h3'; eager?: boolean }
+const { book: b, heading: H = 'h3', eager = false } = Astro.props;
+---
+<article id={b.id} class="card card-hover book-card scroll-mt-28">
+  <div class="book-panel"><picture class="contents"><source srcset={b.coverWebp} type="image/webp" /><img src={b.cover} alt={b.coverAlt} width="400" height="600" loading={eager ? 'eager' : 'lazy'} class="book-cover-img" /></picture></div>
+  <div class="book-body">
+    <p class="eyebrow">{b.label}</p>
+    <H class="mt-2 text-2xl sm:text-[28px]">{b.title}</H>
+    <p class="mt-1 italic text-muted">{b.subtitle}</p>
+    <p class="mt-4">{b.description}</p>
+    <ul class="book-checks">{b.checks.map((c) => <li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>{c}</li>)}</ul>
+    <p class="mt-6 font-display text-xl text-navy-deep">{b.price}</p>
+    <p class="text-sm text-muted">{b.specs}</p>
+    <p class="mt-4">
+      {isOnSale(b)
+        ? <a class="btn-gold" href={b.amazonUrl} target="_blank" rel="noopener" data-amazon={b.id} aria-label={`Buy ${b.title} on Amazon`}>Buy on Amazon</a>
+        : <span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span>}
+    </p>
+    {isOnSale(b) && <p class="mt-2 text-sm text-muted">Sold, printed and delivered by Amazon. The price on Amazon is the current one.</p>}
+  </div>
+</article>

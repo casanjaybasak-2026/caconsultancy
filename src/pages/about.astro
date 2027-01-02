@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { personJsonLd, orgJsonLd, breadcrumbJsonLd } from '../lib/seo';
+import { getSiteConfig } from '../lib/content';
+const cfg = await getSiteConfig();
 ---
-<Base title="About | CA Sanjay Basak, FCA" description="About CA Sanjay Basak, FCA — Chartered Accountant since 2002, author and educator." path="/about">
+<Base title="About CA Sanjay Basak, FCA: Author & Money Educator" description="CA Sanjay Basak, FCA is a Chartered Accountant since 2002 who writes large-print money workbooks and teaches tax, GST and money habits in plain language." path="/about"
+  jsonLd={[personJsonLd(), orgJsonLd(cfg), breadcrumbJsonLd([['Home', '/'], ['About', '/about']])]}>
 <section class="hero-navy"><div class="container-x py-16 sm:py-20"><p class="chip">About</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">CA Sanjay Basak, FCA</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Chartered Accountant since 2002. Banking and finance professional since 2008. Author of large-print money workbooks.</p></div></section>
 <section class="section"><div class="container-x"><div class="grid gap-12 lg:grid-cols-[1.1fr_.9fr]"><div class="prose-content">
@@ -9,5 +13,5 @@ import Base from '../layouts/Base.astro';
 <p>The method is deliberately small — one notebook calculation a day, one register at a time, hints instead of passwords, checklists instead of panic.</p>
 <h2>Boundaries, stated plainly</h2>
 <p>General education only. Not personal financial, tax, investment, legal or loan advice. No audit, tax filing, GST filing or client services are offered through this website.</p></div>
-<div class="flex items-end justify-center gap-5"><div class="book-3d"><img src="/images/book1-cover.jpg" alt="Cover of Our Final Affairs Money Organizer, a large-print workbook for couples" width="400" height="600" class="w-40 sm:w-52 lg:w-60 h-auto"></div><div class="book-3d"><img src="/images/book2-cover.jpg" alt="Cover of Digital Accounts Organizer for Seniors, a large-print password-hint workbook" width="400" height="600" class="w-40 sm:w-52 lg:w-60 h-auto"></div></div></div></div></section>
+<div class="flex items-end justify-center gap-5"><div class="book-3d"><img src="/images/book1-cover.webp" alt="Cover of Our Final Affairs Money Organizer, a large-print workbook for couples" width="400" height="600" class="w-40 sm:w-52 lg:w-60 h-auto"></div><div class="book-3d"><img src="/images/book2-cover.webp" alt="Cover of Digital Accounts Organizer for Seniors, a large-print password-hint workbook" width="400" height="600" class="w-40 sm:w-52 lg:w-60 h-auto"></div></div></div></div></section>
 </Base>

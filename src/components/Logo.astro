@@ -6,14 +6,14 @@ const { light = false } = Astro.props;
 // fallback for no-JS, slow loads and prefers-reduced-motion.
 const animated = !light;
 ---
-<a href="/" class:list={['flex items-center gap-3 no-underline group', light ? 'text-paper' : 'text-navy-deep']} aria-label="CA S K Basak — home">
+<a href="/" class:list={['flex items-center gap-3 no-underline group', light ? 'text-paper' : 'text-navy-deep']} aria-label="CA Sanjay Basak — home">
   <span class="logo-badge relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
     <span class:list={['logo-static grid size-10 place-items-center rounded-full font-display text-[15px] font-semibold ring-1', light ? 'bg-paper text-navy-deep ring-gold-soft' : 'bg-navy text-paper ring-gold/60']}>CA</span>
     {animated && <span class="logo-anim pointer-events-none absolute -inset-0.5" data-logo-anim></span>}
   </span>
   <span class="leading-tight">
-    <span class="block font-display text-lg font-semibold tracking-tight">S K Basak</span>
-    <span class:list={['block text-[11px] font-medium uppercase tracking-[0.16em]', light ? 'text-gold-soft' : 'text-gold-ink']}>Chartered Accountant</span>
+    <span class="block font-display text-lg font-semibold tracking-tight">Sanjay Basak</span>
+    <span class:list={['block text-[11px] font-medium uppercase tracking-[0.16em]', light ? 'text-gold-soft' : 'text-gold-ink']}>Author &amp; Educator</span>
   </span>
 </a>
 

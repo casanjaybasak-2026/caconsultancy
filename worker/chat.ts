@@ -73,7 +73,7 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
   if (visitorCount > PER_VISITOR_DAILY || globalCount > GLOBAL_DAILY) {
     return json({
       reply:
-        "I've reached my chat limit for today. Please message CA Sanjay on WhatsApp at https://wa.me/918910854259 or book a consultation at https://ca-sk-basak-consultancy.in/appointment.",
+        "I've reached my chat limit for today. Please use the contact page: https://ca-sk-basak-consultancy.in/contact",
       limited: true,
     });
   }
@@ -90,7 +90,7 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
 
   if (!res.ok) {
     console.error('lina upstream error', res.status, (await res.text()).slice(0, 300));
-    return json({ error: 'Lina is unavailable right now. Please message us on WhatsApp.' }, 502);
+    return json({ error: 'Lina is unavailable right now. Please use the contact page.' }, 502);
   }
   const data = (await res.json()) as { content?: { type: string; text?: string }[] };
   const reply = (data.content ?? [])
@@ -98,5 +98,5 @@ export async function handleChat(req: Request, env: Env): Promise<Response> {
     .map((c) => c.text)
     .join('\n')
     .trim();
-  return json({ reply: reply || 'Sorry, I could not answer that. Please message us on WhatsApp.' });
+  return json({ reply: reply || 'Sorry, I could not answer that. Please use the contact page.' });
 }

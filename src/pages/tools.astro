@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
 ---
-<Base title="Free Tools | CA Sanjay Basak, FCA" description="Free calculators and trackers by CA Sanjay Basak, FCA." path="/tools">
+<Base title="Free Tax Calculator & Daily Money Tracker | CA Sanjay Basak" description="Free learning tools by CA Sanjay Basak, FCA: an old vs new tax regime calculator that shows its working, and a 7-day English–Bengali money tracker." path="/tools" jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Tools', '/tools']])]}>
 <section class="hero-navy"><div class="container-x py-16 sm:py-20"><p class="chip">Free tools</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">Calculators that show their working.</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Use them to understand concepts and ask better questions. General education only.</p></div></section>
 <section class="section"><div class="container-x"><div class="grid gap-6 md:grid-cols-2">
-<article class="card card-hover p-8"><p class="eyebrow">Calculator</p><h3 class="mt-2 text-2xl">Income Tax Regime Calculator</h3>
+<article class="card card-hover p-8"><p class="eyebrow">Calculator</p><h2 class="mt-2 text-2xl">Income Tax Regime Calculator</h2>
 <p class="mt-3">Compare old vs new regime concepts with your own numbers, line by line.</p>
 <p class="mt-6"><a class="btn-gold" href="/income-tax-regime-calculator">Open the calculator</a></p></article>
-<article class="card card-hover p-8"><p class="eyebrow">Free tracker</p><h3 class="mt-2 text-2xl">7-Day Money Clarity Tracker</h3>
+<article class="card card-hover p-8"><p class="eyebrow">Free tracker</p><h2 class="mt-2 text-2xl">7-Day Money Clarity Tracker</h2>
 <p class="mt-3">English–Bengali daily accounts tracker for salaried families and small shops.</p>
 <p class="mt-6"><a class="btn-gold" href="mailto:casanjaybasak@gmail.com?subject=Free%207-Day%20Money%20Clarity%20Tracker">Get it free by email</a></p></article></div></div></section>
 </Base>

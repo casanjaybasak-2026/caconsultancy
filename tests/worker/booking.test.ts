@@ -24,19 +24,11 @@ describe('validateBookingInput', () => {
 });
 
 describe('POST /api/booking/order', () => {
-  it('400 on invalid phone', async () => {
-    const res = await post(freshEnv(), '/api/booking/order', { ...validBody, phone: '1' });
-    expect(res.status).toBe(400);
-    expect(((await res.json()) as any).errors.phone).toBeTruthy();
-  });
-  it('ignores a client-sent amount, creates a 100000 order and a pending D1 row', async () => {
-    const e = freshEnv();
-    const calls = mockFetch({ 'POST razorpay.com/v1/orders': (c) => ({ id: 'order_9', amount: c.body.amount }) });
-    const res = await post(e, '/api/booking/order', { ...validBody, amount: 1 });
-    expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ order_id: 'order_9', amount: 100000, key_id: 'rzp_test_abc', currency: 'INR' });
-    expect(calls[0].body.amount).toBe(100000);
-    expect(await getByOrder(e, 'order_9')).toMatchObject({ payment_status: 'pending', amount_paise: 100000, phone: '+919830012345' });
+  it('is closed: no Razorpay order is created', async () => {
+    const calls = mockFetch({});
+    const res = await post(freshEnv(), '/api/booking/order', validBody);
+    expect(res.status).toBe(410);
+    expect(calls).toHaveLength(0);
   });
 });
 
@@ -137,6 +129,13 @@ describe('POST /api/enquiry', () => {
     expect(mail.body.to).toEqual(['owner@test.in']);
     expect(mail.body.reply_to).toBe('bina@example.com');
     expect(calls.find((c) => c.url.includes('api.telegram.org'))!.body.text).toContain('https://wa.me/919830012345');
+  });
+  it('accepts a message without a phone number and leaves the WhatsApp link out', async () => {
+    const e = freshEnv();
+    const calls = mockFetch({ 'api.resend.com': () => ({}), 'api.telegram.org': () => ({ ok: true }) });
+    const res = await post(e, '/api/enquiry', { name: 'Bina Das', email: 'bina@example.com', message: 'When is book 1 out?' });
+    expect(res.status).toBe(200);
+    expect(calls.find((c) => c.url.includes('api.telegram.org'))!.body.text).not.toContain('wa.me');
   });
   it('honeypot submissions are rejected', async () => {
     mockFetch({});

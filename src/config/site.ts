@@ -1,30 +1,31 @@
 /**
- * Brand and contact details. Values in Supabase `site_config` (editable in /admin → Settings)
- * override the contact fallbacks below at build time. Fill these in before go-live.
+ * Brand and contact details. This is an education site: books (sold on Amazon), courses,
+ * videos, guides and free tools. It offers no professional or client services.
+ * Values in Supabase `site_config` (editable in /admin → Settings) override the contact fallbacks below at build time.
  */
 export const SITE = {
   url: 'https://ca-sk-basak-consultancy.in',
-  name: 'CA S K Basak',
+  name: 'CA Sanjay Basak',
   legalName: 'Basak & Co',
-  tagline: 'Chartered Accountant & Financial Consultant',
-  person: 'S K Basak',
+  appName: 'S K Basak Money Learning',
+  person: 'Sanjay Kumar Basak',
   city: 'Jagatdal',
   region: 'West Bengal',
   country: 'IN',
   memberOf: 'The Institute of Chartered Accountants of India (ICAI)',
-  feeRupees: 1000,
-  feeLabel: 'Consultation fee ₹1,000 (incl. GST)',
   gaId: 'G-NF8YPK6ZJH',
   adsenseClient: 'ca-pub-9565724265217851',
+  /** Off as a precaution: check the ICAI website rules on banner ads before setting this to true. */
+  adsEnabled: false,
   googleVerification: '6uXVrt1CKV9oE12r9fKvkD0QdkM6EyimPYDgPdVKSWw',
+  /** Date the fixed pages were last really changed. Used in the sitemap, so update it only with the content. */
+  contentUpdated: '2027-01-01',
 };
 
-/**
- * Official profiles for schema.org `sameAs` (entity graph for AI search). Add only real URLs, e.g.
- * Google Business Profile, LinkedIn (practice + personal), ICAI member directory, YouTube, Facebook.
- */
-export const SAME_AS: string[] = [];
-export const PERSON_SAME_AS: string[] = [];
+export const YOUTUBE_URL = 'https://www.youtube.com/@casanjaybasak';
+
+/** Official profiles for schema.org `sameAs`. Add only real URLs (e.g. Amazon author page, LinkedIn). */
+export const PERSON_SAME_AS: string[] = [YOUTUBE_URL];
 
 export interface SiteConfig {
   contact_phone: string;
@@ -33,7 +34,6 @@ export interface SiteConfig {
   office_address: string;
 }
 
-/** TODO before go-live: add phone, WhatsApp (digits with country code, e.g. 919830000000), email, address. */
 export const CONTACT_FALLBACK: SiteConfig = {
   contact_phone: '+91 90880 50201',
   contact_whatsapp: '',

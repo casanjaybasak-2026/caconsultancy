@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
 ---
-<Base title="Learn | CA Sanjay Basak, FCA" description="Start learning: books, courses, videos and free tools in one path." path="/learn">
+<Base title="Learn Money Basics Step by Step | CA Sanjay Basak" description="A simple learning path by CA Sanjay Basak, FCA: watch a one-minute lesson, keep a 7-day tracker, read a guide, then organise your papers with a workbook." path="/learn" jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn']])]}>
 <section class="hero-navy"><div class="container-x py-16 sm:py-20"><p class="chip">Start here</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">One path: watch, track, organise.</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Begin with a one-minute lesson, keep a 7-day tracker, then organise the big papers with a workbook.</p></div></section>
 <section class="section"><div class="container-x"><ol class="grid gap-6 md:grid-cols-3">
-<li class="card card-hover p-8"><p class="stat-num !text-navy">1</p><h3 class="mt-3 text-xl">Watch</h3><p class="mt-2 text-[15px]">One Short a day on salary, cards, GST and habits.</p><p class="mt-5"><a class="btn-ghost" href="/videos">Videos</a></p></li>
-<li class="card card-hover p-8"><p class="stat-num !text-navy">2</p><h3 class="mt-3 text-xl">Track</h3><p class="mt-2 text-[15px]">Seven days of daily accounts, English–Bengali.</p><p class="mt-5"><a class="btn-ghost" href="/tools">Free tools</a></p></li>
-<li class="card card-hover p-8"><p class="stat-num !text-navy">3</p><h3 class="mt-3 text-xl">Organise</h3><p class="mt-2 text-[15px]">Workbooks and courses for the papers that matter.</p><p class="mt-5"><a class="btn-ghost" href="/books">Books</a></p></li></ol></div></section>
+<li class="card card-hover p-8"><p class="stat-num !text-navy">1</p><h2 class="mt-3 text-xl">Watch</h2><p class="mt-2 text-[15px]">One Short a day on salary, cards, GST and habits.</p><p class="mt-5"><a class="btn-ghost" href="/videos">Videos</a></p></li>
+<li class="card card-hover p-8"><p class="stat-num !text-navy">2</p><h2 class="mt-3 text-xl">Track</h2><p class="mt-2 text-[15px]">Seven days of daily accounts, English–Bengali.</p><p class="mt-5"><a class="btn-ghost" href="/tools">Free tools</a></p></li>
+<li class="card card-hover p-8"><p class="stat-num !text-navy">3</p><h2 class="mt-3 text-xl">Organise</h2><p class="mt-2 text-[15px]">Workbooks and courses for the papers that matter.</p><p class="mt-5"><a class="btn-ghost" href="/books">Books</a></p></li></ol>
+<p class="mt-10">Prefer reading? <a href="/resources">Browse the free guides on tax, GST, cash flow and loans</a>.</p></div></section>
 </Base>

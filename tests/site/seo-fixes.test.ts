@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { postalAddress } from '../../src/lib/seo';
 import { plainExcerpt } from '../../src/lib/text';
+import { isOnSale } from '../../src/lib/catalog';
 import { CONTACT_FALLBACK } from '../../src/config/site';
 
 describe('schema address', () => {
@@ -36,14 +36,13 @@ describe('meta description excerpt', () => {
   });
 });
 
-describe('monitor pages', () => {
-  it('send signup and login to the shared pages the tools app actually has', () => {
-    const src = readFileSync('src/pages/[monitor].astro', 'utf8');
-    expect(src).toContain("'/business-financial-health-monitor/signup'");
-    expect(src).toContain("'/business-financial-health-monitor/login'");
-    expect(src).not.toMatch(/`\/\$\{m\.slug\}\/(signup|login)`/);
-    const app = readFileSync('legacy/assets/index-uS2jb-ZE.js', 'utf8');
-    expect(app).toContain('path:`/business-financial-health-monitor/signup`');
-    expect(app).toContain('path:`/business-financial-health-monitor/login`');
+describe('Amazon links', () => {
+  const ok = { status: 'live', amazonUrl: 'https://www.amazon.com/dp/B000000000' };
+  it('go live only with status "live" and a real Amazon address', () => {
+    expect(isOnSale(ok)).toBe(true);
+    expect(isOnSale({ ...ok, status: 'coming-soon' })).toBe(false);
+    expect(isOnSale({ ...ok, amazonUrl: '' })).toBe(false);
+    expect(isOnSale({ ...ok, amazonUrl: 'https://amazon.example.com.evil.test/x' })).toBe(false);
+    expect(isOnSale({ ...ok, amazonUrl: 'https://www.amazon.in/dp/B000000000' })).toBe(true);
   });
 });

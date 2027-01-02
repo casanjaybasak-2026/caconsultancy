@@ -1,8 +1,8 @@
-This website may use cookies and similar technologies to support basic functionality and, where enabled, anonymised analytics.
+This website uses cookies and similar technologies for basic functions and for visitor statistics through Google Analytics.
 
 ## Types of cookies used
 
-Essential cookies required for the website to function correctly, and — only where analytics has been enabled — cookies used to understand aggregate website usage. No cookies are used to sell your data to third parties.
+Essential cookies required for the website to function correctly, and Google Analytics cookies used to understand overall website usage. No cookies are used to sell your data to third parties.
 
 ## Managing cookies
 

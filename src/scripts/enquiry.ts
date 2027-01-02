@@ -15,12 +15,12 @@ export function submitEnquiry(form: HTMLFormElement) {
     const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).catch(() => null);
     if (res?.ok) {
       form.reset();
-      say("Thank you — your enquiry has been received. We'll get back to you shortly.", true);
+      say("Thank you — your message has been received. We'll get back to you shortly.", true);
     } else {
       const body = await res?.json().catch(() => null);
-      say(body?.errors ? Object.values(body.errors).join(' ') : 'Something went wrong sending your enquiry. Please try again in a moment.', false);
+      say(body?.errors ? Object.values(body.errors).join(' ') : 'Something went wrong sending your message. Please try again in a moment.', false);
     }
     btn.disabled = false;
-    btn.textContent = 'Send enquiry';
+    btn.textContent = 'Send message';
   });
 }

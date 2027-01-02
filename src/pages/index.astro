@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { BOOKS, COURSES } from '../data/products';
+import { orgJsonLd, personJsonLd, websiteJsonLd, faqJsonLd } from '../lib/seo';
+const faqs = [
+  { question: 'Are these books and courses personal advice?', answer: "No. Everything here is general education. It does not replace advice for your personal situation, and no filing, audit or client service is offered through this website." },
+  { question: 'Why “without writing passwords”?', answer: "A book that stores full passwords becomes a single point of failure. These workbooks record hints, account maps and recovery steps — never full passwords, PINs or account numbers." },
+  { question: 'When can I buy the books?', answer: "Both workbooks are in Amazon KDP review. The Amazon link appears here only after the listing is confirmed live — no pre-orders, no fake links." },
+  { question: 'How do courses work?', answer: "Free starter lessons first, then a paid course for waitlist members. Join a waitlist by email; you will be told the price and dates before any payment." },
+  { question: 'Who is this for?', answer: "Salaried families, small shop owners, pensioners and couples aged 60+ — and adult children helping parents organise money papers calmly." },
+];
 ---
-<Base title="CA Sanjay Basak, FCA | Books, Courses & Simple Money Education" description="Large-print money workbooks, education-only courses, free tools and one-minute lessons by CA Sanjay Basak, FCA." path="/">
+<Base title="CA Sanjay Basak, FCA | Books, Courses & Simple Money Education" description="Large-print money workbooks, education-only courses, free tools and one-minute lessons by CA Sanjay Basak, FCA." path="/" jsonLd={[orgJsonLd(), personJsonLd(), websiteJsonLd(), faqJsonLd(faqs)]}>
 
 <section class="hero-navy overflow-hidden"><div class="container-x grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.15fr_.85fr]">
 <div class="hero-anim"><p class="chip">CA Sanjay Basak, FCA · Author &amp; Educator</p>
@@ -20,40 +31,12 @@ import Base from '../layouts/Base.astro';
 <p class="eyebrow">The workbooks</p><div class="gold-rule mt-3"></div>
 <h2 class="mt-5 max-w-2xl text-3xl sm:text-[40px]">Built like working papers. Read like a conversation.</h2>
 <p class="mt-4 max-w-2xl text-[17px]">Every page earns its place: a prompt, a table, a check. Large 14pt type, wide writing rows, and one safety rule throughout — never write a full password in a book.</p>
-<div class="mt-12 grid gap-8"><article class="card card-hover book-card">
-<div class="book-panel"><img src="/images/book1-cover.jpg" alt="Cover of Our Final Affairs Money Organizer, a large-print workbook for couples" width="400" height="600" loading="lazy" class="book-cover-img"></div>
-<div class="book-body"><p class="eyebrow">For couples 60+ · Large print</p><h3 class="mt-2 text-2xl sm:text-[28px]">Our Final Affairs Money Organizer</h3>
-<p class="mt-1 italic text-muted">A Large-Print Workbook for Couples to Record Accounts, Bills, Documents, and Final Wishes</p><p class="mt-4">Record accounts, income dates, bills, documents and final wishes together, in short calm sessions — without ever writing a password in the book.</p>
-<ul class="book-checks"><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Couples conversation prompts before the paperwork</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Accounts register, income calendar, survivor-change table</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Bills & subscriptions keep-or-cancel sweep</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Executor guide: first 72 hours, 30 days, first year</li></ul>
-<p class="mt-6 font-display text-xl text-navy-deep">Paperback $16.99 · Kindle $6.99</p><p class="text-sm text-muted">82 pages · 8.5×11 in · 14pt large print</p>
-<p class="mt-4"><span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span></p></div></article><article class="card card-hover book-card">
-<div class="book-panel"><img src="/images/book2-cover.jpg" alt="Cover of Digital Accounts Organizer for Seniors, a large-print password-hint workbook" width="400" height="600" loading="lazy" class="book-cover-img"></div>
-<div class="book-body"><p class="eyebrow">For seniors · Large print</p><h3 class="mt-2 text-2xl sm:text-[28px]">Digital Accounts Organizer for Seniors</h3>
-<p class="mt-1 italic text-muted">A Large-Print Password-Hint Workbook — Without Writing Full Passwords</p><p class="mt-4">Map bank, pension, insurance and online accounts in one calm place using password hints only — never full passwords, PINs or account numbers.</p>
-<ul class="book-checks"><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>The five master accounts that control the rest</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Autopay list and subscription keep-or-cancel sweep</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Two-step verification, recovery codes, legacy contacts</li><li class="flex gap-2"><span aria-hidden="true" class="text-gold-ink font-bold">✓</span>Scam checks and an official who-to-call page</li></ul>
-<p class="mt-6 font-display text-xl text-navy-deep">Paperback $12.99 · Kindle $5.99</p><p class="text-sm text-muted">128 pages · 8.5×11 in · 14pt large print</p>
-<p class="mt-4"><span class="inline-block rounded-full bg-blue-soft px-4 py-2 text-sm font-semibold text-navy">Coming soon on Amazon</span></p></div></article></div></div></section>
+<div class="mt-12 grid gap-8">{BOOKS.map((b) => <BookCard book={b} />)}</div></div></section>
 
 <section class="section bg-paper-dim"><div class="container-x">
 <p class="eyebrow">Learn, step by step</p><div class="gold-rule mt-3"></div>
 <h2 class="mt-5 text-3xl sm:text-[40px]">Four courses. Free starters. No hype.</h2>
-<div class="mt-12 grid gap-6 md:grid-cols-2"><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Salaried employees & pensioners</p>
-<h3 class="mt-2 text-[22px]">Salary Tax Basics</h3><p class="mt-3 text-[15px]">Understand your payslip and tax papers in plain language — concepts only, so you ask better questions.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>CTC vs in-hand: PF, NPS, gratuity</li><li>Form 16, TDS, investment-proof season</li><li>Old vs new regime concepts + calculator</li><li>80C and common deductions, honestly</li><li>January–March salary TDS checklist</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free starter lessons · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Salary%20Tax%20Basics">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Salaried families & small shops</p>
-<h3 class="mt-2 text-[22px]">Daily Accounts & Money Habits</h3><p class="mt-3 text-[15px]">One notebook calculation a day: salary-day division, daily shop accounts, weekly money review.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>Salary-day system: divide first, spend later</li><li>7-Day Money Clarity Tracker (English–Bengali)</li><li>Shop daily accounts + GST buffer habit</li><li>EMI & credit-card minimum-due clarity</li><li>Emergency-fund stairs, festival funds</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free 7-Day Tracker · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Daily%20Accounts%20&%20Money%20Habits">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Small traders & shop owners</p>
-<h3 class="mt-2 text-[22px]">GST Basics for Shop Owners</h3><p class="mt-3 text-[15px]">What GST collection really means for your cash and profit. Concepts only — no filing service.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>GST collected is not your profit</li><li>Invoice, input tax credit, buffer habit</li><li>Composition vs regular scheme concepts</li><li>Records a shop keeps every day</li><li>Common GST mistakes to avoid</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free intro lessons · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20GST%20Basics%20for%20Shop%20Owners">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Retirees, couples 60+, adult children</p>
-<h3 class="mt-2 text-[22px]">Retirement Money Organiser</h3><p class="mt-3 text-[15px]">Organise pension, bank, insurance and documents calmly, workbook in hand.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>Income calendar: what arrives, when</li><li>Accounts, bills, subscription sweep</li><li>Documents locator, beneficiary checks</li><li>Digital accounts without passwords</li><li>Annual review routine for couples</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free checklist · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Retirement%20Money%20Organiser">Join the waitlist</a></p></article></div></div></section>
+<div class="mt-12 grid gap-6 md:grid-cols-2">{COURSES.map((c) => <CourseCard course={c} />)}</div></div></section>
 
 <section class="section"><div class="container-x grid items-center gap-12 lg:grid-cols-2">
 <div><p class="eyebrow">About the author</p><div class="gold-rule mt-3"></div>
@@ -88,7 +71,7 @@ import Base from '../layouts/Base.astro';
 <div class="mt-8 rounded-[18px] bg-blue-soft p-8"><h3 class="text-xl">Free 7-Day Money Clarity start</h3>
 <p class="mt-2 text-[15px]">Join the list for the free tracker, book launch links and course dates. One useful email at a time; leave whenever you like.</p>
 <p class="mt-5"><a class="btn-primary" href="mailto:casanjaybasak@gmail.com?subject=Join%20the%20free%207-Day%20Money%20Clarity%20list">Join free by email</a></p></div></div>
-<div class="space-y-4"><details class="faq"><summary>Are these books and courses personal advice?</summary><p>No. Everything here is general education. It does not replace advice for your personal situation, and no filing, audit or client service is offered through this website.</p></details><details class="faq"><summary>Why “without writing passwords”?</summary><p>A book that stores full passwords becomes a single point of failure. These workbooks record hints, account maps and recovery steps — never full passwords, PINs or account numbers.</p></details><details class="faq"><summary>When can I buy the books?</summary><p>Both workbooks are in Amazon KDP review. The Amazon link appears here only after the listing is confirmed live — no pre-orders, no fake links.</p></details><details class="faq"><summary>How do courses work?</summary><p>Free starter lessons first, then a paid course for waitlist members. Join a waitlist by email; you will be told the price and dates before any payment.</p></details><details class="faq"><summary>Who is this for?</summary><p>Salaried families, small shop owners, pensioners and couples aged 60+ — and adult children helping parents organise money papers calmly.</p></details></div>
+<div class="space-y-4">{faqs.map((f) => <details class="faq"><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
 </div></section>
 
 <section class="section"><div class="container-x"><h2 class="font-display text-3xl text-navy-deep">Watch the promos</h2><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/zrKNa4hC8K4" rel="noopener" target="_blank">▶ Watch book & course promos on YouTube</a></p><p class="mt-4 text-sm">AI voice · General education only</p></div></section></Base>

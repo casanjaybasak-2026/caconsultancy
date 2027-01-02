@@ -1,4 +1,5 @@
-import { SITE, SAME_AS, PERSON_SAME_AS, CONTACT_FALLBACK, type SiteConfig } from '../config/site';
+import { SITE, SAME_AS, PERSON_SAME_AS } from '../config/site';
+import type { Book, Course } from '../data/products';
 import type { Article, Faq, Plan, Service } from './content';
 
 const ctx = 'https://schema.org';
@@ -30,63 +31,60 @@ export function postalAddress(raw: string | undefined) {
   };
 }
 
-export function orgJsonLd(cfg: SiteConfig, services: Service[] = []) {
-  const sameAs = SAME_AS;
-  return {
-    '@context': ctx,
-    '@type': ['AccountingService', 'ProfessionalService'],
-    '@id': ORG_ID,
-    name: SITE.name,
-    alternateName: SITE.legalName,
-    description:
-      'Chartered Accountant in Jagatdal, near Kolkata, offering income tax, GST, audit, accounting, loan/CMA and business advisory services for individuals, professionals and MSMEs across India.',
-    url: SITE.url + '/',
-    logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
-    image: `${SITE.url}/icon-512.png`,
-    founder: { '@id': PERSON_ID },
-    priceRange: '₹₹',
-    currenciesAccepted: 'INR',
-    paymentAccepted: 'UPI, Credit Card, Debit Card, Net Banking',
-    ...(cfg.contact_phone && { telephone: cfg.contact_phone }),
-    ...(cfg.contact_email && { email: cfg.contact_email }),
-    ...((cfg.contact_phone || cfg.contact_email) && {
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', areaServed: 'IN', availableLanguage: ['en', 'hi', 'bn'], ...(cfg.contact_phone && { telephone: cfg.contact_phone }), ...(cfg.contact_email && { email: cfg.contact_email }) },
-    }),
-    address: postalAddress(cfg.office_address),
-    areaServed: [{ '@type': 'City', name: 'Jagatdal' }, { '@type': 'AdministrativeArea', name: 'North 24 Parganas' }, { '@type': 'City', name: 'Kolkata' }, { '@type': 'State', name: 'West Bengal' }, { '@type': 'Country', name: 'India' }],
-    knowsAbout: ['Income tax', 'GST', 'Audit and assurance', 'Accounting and bookkeeping', 'CMA data', 'DSCR', 'Working capital', 'Virtual CFO', 'Financial modelling'],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Chartered accountancy services',
-      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.short_description } })),
-    },
-    makesOffer: {
-      '@type': 'Offer',
-      name: 'One-to-one consultation with a Chartered Accountant',
-      price: String(SITE.feeRupees),
-      priceCurrency: 'INR',
-      url: abs('/appointment'),
-      availability: 'https://schema.org/InStock',
-    },
-    ...(sameAs.length && { sameAs }),
-  };
-}
+/** Publisher of the books and courses. No LocalBusiness type or street address: nothing is sold or delivered at a location. */
+export const orgJsonLd = () => ({
+  '@context': ctx,
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  description: 'Large-print money workbooks, education-only courses, free tools and short video lessons by CA Sanjay Basak, FCA.',
+  url: SITE.url + '/',
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+  founder: { '@id': PERSON_ID },
+  ...(SAME_AS.length && { sameAs: SAME_AS }),
+});
 
-export const personJsonLd = (image?: string | null, officeAddress?: string) => ({
+export const personJsonLd = () => ({
   '@context': ctx,
   '@type': 'Person',
   '@id': PERSON_ID,
-  name: 'CA S K Basak',
-  jobTitle: 'Chartered Accountant & Financial Consultant',
-  description: 'Chartered Accountant (ICAI) in Jagatdal, near Kolkata, advising individuals, professionals and MSMEs on income tax, GST, audit, accounting, bank loans and business finance.',
-  ...(image && { image }),
-  address: postalAddress(officeAddress ?? CONTACT_FALLBACK.office_address),
-  ...(PERSON_SAME_AS.length && { sameAs: PERSON_SAME_AS }),
+  name: 'Sanjay Basak',
+  alternateName: ['CA Sanjay Basak', 'CA S K Basak', 'Sanjay Kumar Basak'],
+  honorificSuffix: 'FCA',
+  jobTitle: 'Author & Educator',
+  description: 'Chartered Accountant since 2002, author of large-print money workbooks and education-only courses.',
+  url: abs('/about'),
   hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Professional qualification', name: 'Chartered Accountant', recognizedBy: { '@type': 'Organization', name: SITE.memberOf } },
   memberOf: { '@type': 'Organization', name: SITE.memberOf },
-  worksFor: { '@id': ORG_ID },
-  url: abs('/about'),
-  knowsAbout: ['Income tax', 'GST', 'Audit', 'Financial analysis', 'Loan and project advisory', 'Financial modelling'],
+  knowsAbout: ['Personal finance education', 'Household record keeping', 'Income tax basics', 'GST basics', 'Retirement paperwork'],
+  ...(PERSON_SAME_AS.length && { sameAs: PERSON_SAME_AS }),
+});
+
+const author = { '@type': 'Person', '@id': PERSON_ID, name: 'CA Sanjay Basak', url: abs('/about') };
+
+export const bookJsonLd = (b: Book) => ({
+  '@context': ctx,
+  '@type': 'Book',
+  name: b.title,
+  alternativeHeadline: b.subtitle,
+  description: b.description,
+  url: abs(`/books/${b.slug}`),
+  image: SITE.url + b.cover,
+  numberOfPages: b.pages,
+  inLanguage: 'en',
+  author,
+  ...(b.amazonUrl && { sameAs: b.amazonUrl }),
+});
+
+export const courseJsonLd = (c: Course) => ({
+  '@context': ctx,
+  '@type': 'Course',
+  name: c.title,
+  description: c.metaDescription,
+  url: abs(`/courses/${c.slug}`),
+  provider: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url + '/' },
+  syllabusSections: c.syllabus.map((name) => ({ '@type': 'Syllabus', name })),
 });
 
 export const websiteJsonLd = () => ({
@@ -134,7 +132,7 @@ export const articleJsonLd = (a: Article, description: string) => ({
   articleSection: a.category,
   datePublished: a.published_at,
   dateModified: a.updated_at ?? a.published_at,
-  author: { '@id': PERSON_ID, '@type': 'Person', name: 'CA S K Basak', url: abs('/about') },
+  author: { '@id': PERSON_ID, '@type': 'Person', name: 'CA Sanjay Basak', url: abs('/about') },
   publisher: { '@id': ORG_ID },
   mainEntityOfPage: abs(`/resources/${a.slug}`),
   image: `${SITE.url}/og-image.png`,

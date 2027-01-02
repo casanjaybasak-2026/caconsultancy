@@ -1,3 +1,5 @@
+Consultation bookings and new monitoring subscriptions are no longer offered on this website. The terms below continue to apply to bookings and subscriptions already paid for. Books are sold by Amazon and follow Amazon's own return policy.
+
 This policy applies to consultation booking fees and monthly monitoring subscriptions paid on this website through Razorpay.
 
 ## Consultation booking fee

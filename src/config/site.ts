@@ -4,10 +4,10 @@
  */
 export const SITE = {
   url: 'https://ca-sk-basak-consultancy.in',
-  name: 'CA S K Basak',
+  name: 'CA Sanjay Basak, FCA',
   legalName: 'Basak & Co',
-  tagline: 'Chartered Accountant & Financial Consultant',
-  person: 'S K Basak',
+  tagline: 'Author & Educator',
+  person: 'CA Sanjay Basak',
   city: 'Jagatdal',
   region: 'West Bengal',
   country: 'IN',
@@ -21,10 +21,10 @@ export const SITE = {
 
 /**
  * Official profiles for schema.org `sameAs` (entity graph for AI search). Add only real URLs, e.g.
- * Google Business Profile, LinkedIn (practice + personal), ICAI member directory, YouTube, Facebook.
+ * LinkedIn, Amazon author page, YouTube. No Google Business Profile: online-only businesses are not eligible.
  */
 export const SAME_AS: string[] = [];
-export const PERSON_SAME_AS: string[] = [];
+export const PERSON_SAME_AS: string[] = ['https://www.youtube.com/@casanjaybasak'];
 
 export interface SiteConfig {
   contact_phone: string;

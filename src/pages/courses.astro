@@ -1,24 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { COURSES } from '../data/products';
 ---
-<Base title="Courses | CA Sanjay Basak, FCA" description="Education-only courses for salaried families, small shops and retirees. Free starters, waitlist for paid cohorts." path="/courses">
+<Base title="Money, Tax & GST Basics Courses | CA Sanjay Basak, FCA" description="Education-only courses for salaried families, small shops and retirees. Free starters, waitlist for paid cohorts." path="/courses">
 <section class="hero-navy"><div class="container-x py-16 sm:py-20"><p class="chip">Learn, step by step</p>
 <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">Courses with free starters and a clear syllabus.</h1><p class="mt-5 max-w-2xl text-lg text-blue-soft">Concepts in plain language, worked examples, checklists you keep. No personal advice, no filing service.</p></div></section>
-<section class="section"><div class="container-x"><div class="grid gap-6 md:grid-cols-2"><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Salaried employees & pensioners</p>
-<h3 class="mt-2 text-[22px]">Salary Tax Basics</h3><p class="mt-3 text-[15px]">Understand your payslip and tax papers in plain language — concepts only, so you ask better questions.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>CTC vs in-hand: PF, NPS, gratuity</li><li>Form 16, TDS, investment-proof season</li><li>Old vs new regime concepts + calculator</li><li>80C and common deductions, honestly</li><li>January–March salary TDS checklist</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free starter lessons · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Salary%20Tax%20Basics">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Salaried families & small shops</p>
-<h3 class="mt-2 text-[22px]">Daily Accounts & Money Habits</h3><p class="mt-3 text-[15px]">One notebook calculation a day: salary-day division, daily shop accounts, weekly money review.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>Salary-day system: divide first, spend later</li><li>7-Day Money Clarity Tracker (English–Bengali)</li><li>Shop daily accounts + GST buffer habit</li><li>EMI & credit-card minimum-due clarity</li><li>Emergency-fund stairs, festival funds</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free 7-Day Tracker · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Daily%20Accounts%20&%20Money%20Habits">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Small traders & shop owners</p>
-<h3 class="mt-2 text-[22px]">GST Basics for Shop Owners</h3><p class="mt-3 text-[15px]">What GST collection really means for your cash and profit. Concepts only — no filing service.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>GST collected is not your profit</li><li>Invoice, input tax credit, buffer habit</li><li>Composition vs regular scheme concepts</li><li>Records a shop keeps every day</li><li>Common GST mistakes to avoid</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free intro lessons · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20GST%20Basics%20for%20Shop%20Owners">Join the waitlist</a></p></article><article class="card card-hover p-7 flex flex-col"><p class="eyebrow">Retirees, couples 60+, adult children</p>
-<h3 class="mt-2 text-[22px]">Retirement Money Organiser</h3><p class="mt-3 text-[15px]">Organise pension, bank, insurance and documents calmly, workbook in hand.</p>
-<ol class="mt-5 list-decimal space-y-1.5 pl-5 text-[15px]"><li>Income calendar: what arrives, when</li><li>Accounts, bills, subscription sweep</li><li>Documents locator, beneficiary checks</li><li>Digital accounts without passwords</li><li>Annual review routine for couples</li></ol>
-<p class="mt-5 text-sm font-semibold text-navy">Free checklist · Paid course waitlist open</p>
-<p class="mt-auto pt-6"><a class="btn-gold w-full" href="mailto:casanjaybasak@gmail.com?subject=Course%20waitlist%3A%20Retirement%20Money%20Organiser">Join the waitlist</a></p></article></div></div></section>
+<section class="section"><div class="container-x"><div class="grid gap-6 md:grid-cols-2">{COURSES.map((c) => <CourseCard course={c} />)}</div></div></section>
 <section class="section"><div class="container-x"><h2 class="font-display text-3xl text-navy-deep">Watch the promos</h2><p class="mt-4"><a class="btn-gold" href="https://youtube.com/shorts/616oQXGpbb8" rel="noopener" target="_blank">▶ Watch free sampler promo on YouTube</a></p><p class="mt-4 text-sm">AI voice · General education only</p></div></section></Base>

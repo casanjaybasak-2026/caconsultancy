@@ -9,6 +9,9 @@ const html = (path: string) => readFileSync(fileFor(path), 'utf8');
 const oldLocs = [...readFileSync('tests/fixtures/old-sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
 const attr = (h: string, re: RegExp) => h.match(re)?.[1] ?? '';
 
+// Service pages kept in the code but redirected by public/_redirects.
+const retired = ['/services', '/appointment', '/individuals', '/business', '/business-financial-health-monitor', '/loan-dscr-monitor', '/cash-flow-monitor', '/receivable-payable-monitor', '/cma-bank-renewal-monitor', '/monthly-mis-cfo-dashboard'];
+
 describe.skipIf(!built)('built site', () => {
   it('has every URL from the old sitemap', () => {
     expect(oldLocs.length).toBeGreaterThan(30);
@@ -70,9 +73,10 @@ describe.skipIf(!built)('SEO / GEO files', () => {
     }
   });
 
-  it('home has AccountingService, WebSite, Person, FAQPage', () => {
+  it('home describes an author and publisher, not a local business', () => {
     const t = types(html('/'));
-    for (const x of ['AccountingService', 'WebSite', 'Person', 'FAQPage']) expect(t).toContain(x);
+    for (const x of ['Organization', 'WebSite', 'Person', 'FAQPage']) expect(t).toContain(x);
+    expect(t).not.toContain('AccountingService');
   });
 
   it('articles have Article (with speakable) and BreadcrumbList', () => {
@@ -83,9 +87,10 @@ describe.skipIf(!built)('SEO / GEO files', () => {
     expect(html(p)).toContain('article-summary');
   });
 
-  it('sitemap lists every old URL plus refund policy, but no booking or legacy routes', () => {
+  it('sitemap lists live pages, books and courses, but no retired, booking or legacy routes', () => {
     const sm = readFileSync('dist/sitemap.xml', 'utf8');
-    for (const p of oldLocs) expect(sm, p).toContain(`<loc>${ORIGIN}${p === '/' ? '/' : p}</loc>`);
+    for (const p of oldLocs) expect(sm.includes(`<loc>${ORIGIN}${p === '/' ? '/' : p}</loc>`), p).toBe(!retired.includes(p));
+    for (const p of ['/books/our-final-affairs-money-organizer', '/courses/gst-basics-for-shop-owners']) { expect(sm).toContain(p); expect(existsSync(fileFor(p))).toBe(true); }
     expect(sm).toContain('/refund-policy');
     expect(sm).not.toMatch(/\/booking\/|\/admin|\/signup|\/dashboard/);
   });
@@ -97,7 +102,18 @@ describe.skipIf(!built)('SEO / GEO files', () => {
     const rules = [...r.matchAll(/^Disallow: (\S+)$/gm)].map((m) => m[1]).filter((d) => !d.includes('*') && !d.endsWith('$'));
     for (const p of oldLocs) for (const d of rules) expect(p.startsWith(d), `${d} blocks ${p}`).toBe(false);
     const l = readFileSync('dist/llms.txt', 'utf8');
-    expect(l).toMatch(/^# CA S K Basak/);
-    expect(l).toContain('/appointment');
+    expect(l).toMatch(/^# CA Sanjay Basak, FCA/);
+    expect(l).not.toContain('/appointment');
+  });
+
+  it('every retired page is redirected and no live page links to one or shows the flat number', () => {
+    const r = readFileSync('dist/_redirects', 'utf8');
+    for (const p of retired) expect(r).toMatch(new RegExp(`^${p} \\S+ 301$`, 'm'));
+    for (const p of ['/', '/books', '/courses', '/about', '/contact', '/tools', '/videos', '/learn', '/resources', '/income-tax-regime-calculator', ...oldLocs.filter((l) => l.startsWith('/resources/'))]) {
+      const h = html(p);
+      for (const old of retired) expect(h.includes(`href="${old}"`), `${p} links to ${old}`).toBe(false);
+      if (p !== '/contact') expect(h, p).not.toContain('E-405');
+      expect(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), p).not.toContain('S K Basak');
+    }
   });
 });
